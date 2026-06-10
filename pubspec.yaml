@@ -1,6 +1,6 @@
 name: flutter_artist_backend_sandbox
 description: A comprehensive local fake backend and API sandbox with embedded database logic for rapid Flutter SaaS and Dashboard prototyping.
-version: 0.9.1
+version: 0.9.2
 resolution: workspace
 homepage: https://o7planning.github.io
 
@@ -29,7 +29,7 @@ dependencies:
   cupertino_icons: ^1.0.8
 
 
-  flutter_artist_core: ^0.9.1
+  flutter_artist_core: ^1.0.0
 
 dev_dependencies:
   flutter_test:

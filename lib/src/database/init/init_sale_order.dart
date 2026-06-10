@@ -44,7 +44,6 @@ Future<void> initSaleOrders(SharedDatabase database) async {
 
     double salesOrderAmount = 0;
     double salesOrderTaxAmount = 0;
-    double salesOrderEstimatedInputAmount = 0;
     for (int i = 0; i < lineCount; i++) {
       ProductData product = products[Random().nextInt(products.length)];
       //
@@ -52,9 +51,8 @@ Future<void> initSaleOrders(SharedDatabase database) async {
       double taxRate = product.taxRate;
       double units = Random().nextInt(10) + 1.0;
       double amount = price * units;
-      double estimatedInputPrice = product.estimatedInputPrice;
+      // double estimatedInputPrice = product.estimatedInputPrice;
       double taxAmount = taxRate * amount;
-      double estimatedInputAmount = estimatedInputPrice * units;
       //
       await database
           .into(database.salesOrderLine)
@@ -70,7 +68,6 @@ Future<void> initSaleOrders(SharedDatabase database) async {
       //
       salesOrderAmount += amount;
       salesOrderTaxAmount += taxAmount;
-      salesOrderEstimatedInputAmount += estimatedInputAmount;
     }
     SalesOrderData? saleOrder = await database.salesOrderDAO.findById(
       salesOrderId,

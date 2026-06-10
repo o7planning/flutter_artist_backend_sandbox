@@ -29,6 +29,7 @@ Future<void> initCustomers(SharedDatabase database) async {
             name: name,
             vip: false,
             address: Value.absentIfNull(address),
+            phone: Value.absentIfNull(phone),
             email: email,
             imagePath: Value("/static/images/customer/$imageName"),
           ),

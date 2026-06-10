@@ -16,7 +16,7 @@ Future<void> initCoupons(SharedDatabase database) async {
     //
     String typeCode = values[0].trim();
     String code = values[1].trim();
-    String expiryDateStr = values[2].trim();
+    // String expiryDateStr = values[2].trim();
     String name = values[3].trim();
     String description = values[4].trim();
     //

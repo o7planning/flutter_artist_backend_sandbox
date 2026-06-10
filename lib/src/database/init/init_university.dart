@@ -17,9 +17,9 @@ Future<void> initUniversities(SharedDatabase database) async {
     String universityCode = values[0].trim();
     String name = values[1].trim();
     String imageName = values[2].trim();
-    String youtubeVideoCode = values[3].trim();
-    String email = values[4].trim();
-    String website = values[5].trim();
+    // String youtubeVideoCode = values[3].trim();
+    // String email = values[4].trim();
+    // String website = values[5].trim();
     String description = values[6].trim();
 
     await database

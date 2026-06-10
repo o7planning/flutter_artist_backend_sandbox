@@ -21,9 +21,6 @@ DateTime __stringToDate(dynamic json) {
 }
 
 String __dateToString(DateTime instance) {
-  if (instance == null) {
-    throw ArgumentError("DateTime null");
-  }
   return dateToString(instance);
 }
 

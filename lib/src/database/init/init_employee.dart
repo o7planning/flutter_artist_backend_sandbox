@@ -4,9 +4,6 @@ Future<void> initEmployees(SharedDatabase database) async {
   String content = await AssetsUtils.loadTextAsset(
     "statics/init-data/employees.txt",
   );
-
-  List<CompanyData> companies = await database.select(database.company).get();
-  Map<String, int> companyMap = {for (var v in companies) v.code: v.id};
   //
   List<DepartmentData> departments = await database
       .select(database.department)

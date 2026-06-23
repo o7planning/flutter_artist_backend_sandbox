@@ -1,4 +1,5 @@
 import 'package:drift/extensions/native.dart';
+import 'package:flutter_artist_backend_sandbox/src/rest_api/rest_controller/_to_json.dart';
 import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 
@@ -65,8 +66,8 @@ Future<MockResponse> getAlbumInfoPageAll(MockRequest request) async {
       .map((e) => AlbumInfo.fromEntity(e))
       .toList();
 
-  AlbumInfoPage p = AlbumInfoPage(items: albumInfos, paginationInfo: null);
-  return MockResponse.json(p.toJson());
+  ListData<AlbumInfo> p = ListData<AlbumInfo>(items: albumInfos);
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************
@@ -95,12 +96,7 @@ Future<MockResponse> getAlbumInfoPage(MockRequest request) async {
   PageData<AlbumInfo> page = pageData.convert(
     converter: (albumData) => AlbumInfo.fromEntity(albumData),
   );
-  AlbumInfoPage p = AlbumInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

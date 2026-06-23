@@ -5,6 +5,7 @@ import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -65,11 +66,8 @@ Future<MockResponse> getProjectInfoPageAll(MockRequest request) async {
       .map((e) => ProjectInfo.fromEntity(e))
       .toList();
 
-  ProjectInfoPage p = ProjectInfoPage(
-    items: projectInfos,
-    paginationInfo: null,
-  );
-  return MockResponse.json(p.toJson());
+  ListData<ProjectInfo> p = ListData<ProjectInfo>(items: projectInfos);
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************
@@ -98,12 +96,7 @@ Future<MockResponse> getProjectInfoPage(MockRequest request) async {
   PageData<ProjectInfo> page = pageData.convert(
     converter: (projectData) => ProjectInfo.fromEntity(projectData),
   );
-  ProjectInfoPage p = ProjectInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

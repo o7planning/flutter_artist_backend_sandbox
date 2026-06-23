@@ -11,6 +11,7 @@ import '../../utils/date_utils.dart';
 import '../../utils/mock_response_utils.dart';
 import '../form/_form_field_error.dart';
 import '../form/sales_order_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -103,11 +104,7 @@ Future<MockResponse> getSalesOrderInfoPage(MockRequest request) async {
   PageData<SalesOrderInfo> page = pageData.convert(
     converter: (salesOrderData) => SalesOrderInfo.fromEntity(salesOrderData),
   );
-  SalesOrderInfoPage p = SalesOrderInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

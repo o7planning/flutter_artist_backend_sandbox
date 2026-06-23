@@ -10,6 +10,7 @@ import '../../utils/demo_color_utils.dart';
 import '../../utils/mock_response_utils.dart';
 import '../form/_form_field_error.dart';
 import '../form/note_quick_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -113,8 +114,8 @@ Future<MockResponse> getNoteInfoPageAll(MockRequest request) async {
       .map((e) => NoteInfo.fromEntity(e))
       .toList();
 
-  NoteInfoPage p = NoteInfoPage(items: noteInfos, paginationInfo: null);
-  return MockResponse.json(p.toJson());
+  ListData<NoteInfo> p = ListData<NoteInfo>(items: noteInfos);
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************
@@ -143,12 +144,7 @@ Future<MockResponse> getNoteInfoPage(MockRequest request) async {
   PageData<NoteInfo> page = pageData.convert(
     converter: (noteData) => NoteInfo.fromEntity(noteData),
   );
-  NoteInfoPage p = NoteInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

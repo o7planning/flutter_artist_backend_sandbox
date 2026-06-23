@@ -5,6 +5,7 @@ import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -79,12 +80,7 @@ Future<MockResponse> getCurrencyInfoPage(MockRequest request) async {
   PageData<CurrencyInfo> page = pageData.convert(
     converter: (currencyData) => CurrencyInfo.fromEntity(currencyData),
   );
-  CurrencyInfoPage p = CurrencyInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************
@@ -113,11 +109,7 @@ Future<MockResponse> getCurrencyDataPage(MockRequest request) async {
   PageData<CurrencyDetail> page = pageData.convert(
     converter: (currencyData) => CurrencyDetail.fromEntity(currencyData),
   );
-  CurrencyDetailPage p = CurrencyDetailPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

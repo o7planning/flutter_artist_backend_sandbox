@@ -14,6 +14,7 @@ import '../../utils/mock_response_utils.dart';
 import '../field_mapping/product_field_mapping.dart';
 import '../form/_form_field_error.dart';
 import '../form/product_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -152,11 +153,7 @@ Future<MockResponse> getProductInfoPage(MockRequest request) async {
   PageData<ProductInfo> page = pageData.convert(
     converter: (productData) => ProductInfo.fromEntity(productData),
   );
-  ProductInfoPage p = ProductInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************
@@ -169,16 +166,10 @@ Future<MockResponse> getAllProductInfoPage(MockRequest request) async {
 
   List<ProductData> allProductDatas = await query.get();
   //
-  PageData<ProductData> pageData = PageData.calculate(
-    currentPage: 1,
-    pageSize: -1,
-    allItems: allProductDatas,
+  ListData<ProductData> listData = ListData<ProductData>(
+    items: allProductDatas,
   );
-  PageData<ProductInfo> page = pageData.convert(
-    converter: (productData) => ProductInfo.fromEntity(productData),
-  );
-  ProductInfoPage p = ProductInfoPage(items: page.items, paginationInfo: null);
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(listDataToJson(listData));
 }
 
 // *****************************************************************************
@@ -353,15 +344,7 @@ Future<MockResponse> getProductInfoPageByJSON(MockRequest request) async {
       pageSize: pageSize,
       allItems: allItems,
     );
-
-    ProductInfoPage responsePage = ProductInfoPage(
-      items: pageData.items,
-      paginationInfo: PaginationInfoImpl.fromPagination(
-        pageData.paginationInfo,
-      ),
-    );
-
-    return MockResponse.json(responsePage.toJson());
+    return MockResponse.json(pageDataToJson(pageData));
   } catch (e) {
     return MockResponseUtils.handleError(e);
   }

@@ -11,6 +11,7 @@ import '../../database/utils/drift_filter_parser.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
 import '../field_mapping/song_field_mapping.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -106,11 +107,7 @@ Future<MockResponse> getSongInfoPage(MockRequest request) async {
       return SongInfo.fromEntity(empWithPos.song);
     },
   );
-  SongInfoPage p = SongInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************
@@ -179,15 +176,7 @@ Future<MockResponse> getSongInfoPageByJSON(MockRequest request) async {
       allItems: allItems,
     );
 
-    // 8. Construct the final page object
-    SongInfoPage p = SongInfoPage(
-      items: pageData.items,
-      paginationInfo: PaginationInfoImpl.fromPagination(
-        pageData.paginationInfo,
-      ),
-    );
-
-    return MockResponse.json(p.toJson());
+    return MockResponse.json(pageDataToJson(pageData));
   } catch (e) {
     // Standard error handling for the mock environment
     return MockResponseUtils.handleError(e);

@@ -10,6 +10,7 @@ import '../../utils/mock_response_utils.dart';
 import '../form/_form_field_error.dart';
 import '../form/customer_quick_update_code_form.dart';
 import '../form/customer_quick_update_vip_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -92,27 +93,13 @@ void customerRestApiRegister() {
 // *****************************************************************************
 
 Future<MockResponse> getAllCustomerInfoPage(MockRequest request) async {
-  int currentPage = 1;
-  int pageSize = -1;
-  //
   final SharedDatabase db = await getSharedDatabase();
 
   List<CustomerData> allCustomerDatas = await (db.select(db.customer)).get();
   //
-  PageData<CustomerData> pageData = PageData.calculate(
-    currentPage: currentPage,
-    pageSize: pageSize,
-    allItems: allCustomerDatas,
-  );
-  PageData<CustomerInfo> page = pageData.convert(
-    converter: (customerData) => CustomerInfo.fromEntity(customerData),
-  );
-  CustomerInfoPage p = CustomerInfoPage(
-    items: page.items,
-    paginationInfo: null,
-  );
+  ListData<CustomerData> listData = ListData(items: allCustomerDatas);
 
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(listDataToJson(listData));
 }
 
 // *****************************************************************************
@@ -141,12 +128,7 @@ Future<MockResponse> getCustomerInfoPage(MockRequest request) async {
   PageData<CustomerInfo> page = pageData.convert(
     converter: (customerData) => CustomerInfo.fromEntity(customerData),
   );
-  CustomerInfoPage p = CustomerInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

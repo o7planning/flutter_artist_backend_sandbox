@@ -1,8 +1,10 @@
+import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -37,11 +39,10 @@ Future<MockResponse> getEmployeePositionInfoPageAll(MockRequest request) async {
       .map((e) => EmployeePositionInfo.fromEntity(e))
       .toList();
 
-  EmployeePositionInfoPage p = EmployeePositionInfoPage(
+  ListData<EmployeePositionInfo> p = ListData<EmployeePositionInfo>(
     items: employeePositionInfos,
-    paginationInfo: null,
   );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************

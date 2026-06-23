@@ -57,26 +57,6 @@ Map<String, dynamic> _$AlbumInfoToJson(AlbumInfo instance) => <String, dynamic>{
   'imagePath': instance.imagePath,
 };
 
-AlbumInfoPage _$AlbumInfoPageFromJson(Map<String, dynamic> json) =>
-    AlbumInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => AlbumInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$AlbumInfoPageToJson(AlbumInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 AppUserDetail _$AppUserDetailFromJson(Map<String, dynamic> json) =>
     AppUserDetail(
       (json['id'] as num).toInt(),
@@ -129,46 +109,6 @@ Map<String, dynamic> _$AppUserInfoToJson(AppUserInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-AppUserInfoPage _$AppUserInfoPageFromJson(Map<String, dynamic> json) =>
-    AppUserInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => AppUserInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$AppUserInfoPageToJson(AppUserInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
-BestSellerDataPage _$BestSellerDataPageFromJson(Map<String, dynamic> json) =>
-    BestSellerDataPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => BestSellerDetail.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$BestSellerDataPageToJson(BestSellerDataPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 BestSellerDetail _$BestSellerDetailFromJson(Map<String, dynamic> json) =>
     BestSellerDetail(
       (json['employeeId'] as num).toInt(),
@@ -218,26 +158,6 @@ Map<String, dynamic> _$BestSellingDetailToJson(BestSellingDetail instance) =>
       'amountTotal': instance.amountTotal,
       'taxAmountTotal': instance.taxAmountTotal,
     };
-
-BestSellingDetailPage _$BestSellingDetailPageFromJson(
-  Map<String, dynamic> json,
-) => BestSellingDetailPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => BestSellingDetail.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$BestSellingDetailPageToJson(
-  BestSellingDetailPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
 
 BookDetail _$BookDetailFromJson(Map<String, dynamic> json) =>
     BookDetail(
@@ -316,23 +236,6 @@ Map<String, dynamic> _$BookInfoToJson(BookInfo instance) => <String, dynamic>{
   'imagePath': instance.imagePath,
 };
 
-BookInfoPage _$BookInfoPageFromJson(Map<String, dynamic> json) => BookInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => BookInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$BookInfoPageToJson(BookInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 CategoryDetail _$CategoryDetailFromJson(Map<String, dynamic> json) =>
     CategoryDetail(
       (json['id'] as num).toInt(),
@@ -359,26 +262,6 @@ Map<String, dynamic> _$CategoryInfoToJson(CategoryInfo instance) =>
       'id': instance.id,
       'name': instance.name,
       'imagePath': instance.imagePath,
-    };
-
-CategoryInfoPage _$CategoryInfoPageFromJson(Map<String, dynamic> json) =>
-    CategoryInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CategoryInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CategoryInfoPageToJson(CategoryInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
     };
 
 CdeDiagram _$CdeDiagramFromJson(Map<String, dynamic> json) => CdeDiagram(
@@ -494,26 +377,6 @@ Map<String, dynamic> _$CompanyInfoToJson(CompanyInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-CompanyInfoPage _$CompanyInfoPageFromJson(Map<String, dynamic> json) =>
-    CompanyInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CompanyInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CompanyInfoPageToJson(CompanyInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 CompanyTree _$CompanyTreeFromJson(Map<String, dynamic> json) => CompanyTree()
   ..rootCompanyTreeItems =
       (json['rootCompanyTreeItems'] as List<dynamic>?)
@@ -558,27 +421,6 @@ ContributorInfo _$ContributorInfoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ContributorInfoToJson(ContributorInfo instance) =>
     <String, dynamic>{'id': instance.id, 'appUser': instance.appUser};
-
-ContributorInfoPage _$ContributorInfoPageFromJson(Map<String, dynamic> json) =>
-    ContributorInfoPage(
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => ContributorInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-    );
-
-Map<String, dynamic> _$ContributorInfoPageToJson(
-  ContributorInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
 
 CountryDetail _$CountryDetailFromJson(Map<String, dynamic> json) =>
     CountryDetail(
@@ -633,26 +475,6 @@ Map<String, dynamic> _$CountryInfoToJson(CountryInfo instance) =>
       'gdp': instance.gdp,
     };
 
-CountryInfoPage _$CountryInfoPageFromJson(Map<String, dynamic> json) =>
-    CountryInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CountryInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CountryInfoPageToJson(CountryInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 CouponDetail _$CouponDetailFromJson(Map<String, dynamic> json) => CouponDetail(
   (json['id'] as num).toInt(),
   json['code'] as String,
@@ -696,26 +518,6 @@ Map<String, dynamic> _$CouponInfoToJson(CouponInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-CouponInfoPage _$CouponInfoPageFromJson(Map<String, dynamic> json) =>
-    CouponInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CouponInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CouponInfoPageToJson(CouponInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 CurrencyDetail _$CurrencyDetailFromJson(Map<String, dynamic> json) =>
     CurrencyDetail(
       json['id'] as String,
@@ -731,26 +533,6 @@ Map<String, dynamic> _$CurrencyDetailToJson(CurrencyDetail instance) =>
       'description': instance.description,
     };
 
-CurrencyDetailPage _$CurrencyDetailPageFromJson(Map<String, dynamic> json) =>
-    CurrencyDetailPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CurrencyDetail.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CurrencyDetailPageToJson(CurrencyDetailPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 CurrencyInfo _$CurrencyInfoFromJson(Map<String, dynamic> json) => CurrencyInfo(
   json['id'] as String,
   json['symbol'] as String,
@@ -762,26 +544,6 @@ Map<String, dynamic> _$CurrencyInfoToJson(CurrencyInfo instance) =>
       'id': instance.id,
       'symbol': instance.symbol,
       'name': instance.name,
-    };
-
-CurrencyInfoPage _$CurrencyInfoPageFromJson(Map<String, dynamic> json) =>
-    CurrencyInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CurrencyInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CurrencyInfoPageToJson(CurrencyInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
     };
 
 CurrentPreviousValue _$CurrentPreviousValueFromJson(
@@ -843,26 +605,6 @@ Map<String, dynamic> _$CustomerInfoToJson(CustomerInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-CustomerInfoPage _$CustomerInfoPageFromJson(Map<String, dynamic> json) =>
-    CustomerInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => CustomerInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$CustomerInfoPageToJson(CustomerInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 DepartmentDetail _$DepartmentDetailFromJson(Map<String, dynamic> json) =>
     DepartmentDetail(
         (json['id'] as num).toInt(),
@@ -907,26 +649,6 @@ Map<String, dynamic> _$DepartmentInfoToJson(DepartmentInfo instance) =>
       'companyId': instance.companyId,
       'imagePath': instance.imagePath,
       'manager': instance.manager,
-    };
-
-DepartmentInfoPage _$DepartmentInfoPageFromJson(Map<String, dynamic> json) =>
-    DepartmentInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => DepartmentInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$DepartmentInfoPageToJson(DepartmentInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
     };
 
 EmployeeDetail _$EmployeeDetailFromJson(Map<String, dynamic> json) =>
@@ -974,26 +696,6 @@ Map<String, dynamic> _$EmployeeInfoToJson(EmployeeInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-EmployeeInfoPage _$EmployeeInfoPageFromJson(Map<String, dynamic> json) =>
-    EmployeeInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => EmployeeInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$EmployeeInfoPageToJson(EmployeeInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 EmployeePositionInfo _$EmployeePositionInfoFromJson(
   Map<String, dynamic> json,
 ) => EmployeePositionInfo(
@@ -1008,26 +710,6 @@ Map<String, dynamic> _$EmployeePositionInfoToJson(
   'id': instance.id,
   'code': instance.code,
   'name': instance.name,
-};
-
-EmployeePositionInfoPage _$EmployeePositionInfoPageFromJson(
-  Map<String, dynamic> json,
-) => EmployeePositionInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => EmployeePositionInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$EmployeePositionInfoPageToJson(
-  EmployeePositionInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
 };
 
 EmploymentHistoryDetail _$EmploymentHistoryDetailFromJson(
@@ -1077,28 +759,6 @@ Map<String, dynamic> _$EmploymentHistoryInfoToJson(
   'employeePosition': instance.employeePosition,
 };
 
-EmploymentHistoryInfoPage _$EmploymentHistoryInfoPageFromJson(
-  Map<String, dynamic> json,
-) => EmploymentHistoryInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map(
-            (e) => EmploymentHistoryInfo.fromJson(e as Map<String, dynamic>),
-          )
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$EmploymentHistoryInfoPageToJson(
-  EmploymentHistoryInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
-
 FootballPlayerDetail _$FootballPlayerDetailFromJson(
   Map<String, dynamic> json,
 ) => FootballPlayerDetail(
@@ -1137,26 +797,6 @@ Map<String, dynamic> _$FootballPlayerInfoToJson(FootballPlayerInfo instance) =>
       'country': instance.country,
       'imagePath': instance.imagePath,
     };
-
-FootballPlayerInfoPage _$FootballPlayerInfoPageFromJson(
-  Map<String, dynamic> json,
-) => FootballPlayerInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => FootballPlayerInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$FootballPlayerInfoPageToJson(
-  FootballPlayerInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
 
 GenderInfo _$GenderInfoFromJson(Map<String, dynamic> json) =>
     GenderInfo(json['id'] as String, json['name'] as String);
@@ -1304,23 +944,6 @@ Map<String, dynamic> _$NoteInfoToJson(NoteInfo instance) => <String, dynamic>{
   'colorCode': instance.colorCode,
 };
 
-NoteInfoPage _$NoteInfoPageFromJson(Map<String, dynamic> json) => NoteInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => NoteInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$NoteInfoPageToJson(NoteInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 NotificationMessageDetail _$NotificationMessageDetailFromJson(
   Map<String, dynamic> json,
 ) => NotificationMessageDetail(
@@ -1341,29 +964,6 @@ Map<String, dynamic> _$NotificationMessageDetailToJson(
   'read': instance.read,
   'type': instance.type,
   'message': instance.message,
-};
-
-NotificationMessageDetailPage _$NotificationMessageDetailPageFromJson(
-  Map<String, dynamic> json,
-) => NotificationMessageDetailPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map(
-            (e) =>
-                NotificationMessageDetail.fromJson(e as Map<String, dynamic>),
-          )
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$NotificationMessageDetailPageToJson(
-  NotificationMessageDetailPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
 };
 
 PaymentGatewayDetail _$PaymentGatewayDetailFromJson(
@@ -1395,26 +995,6 @@ Map<String, dynamic> _$PaymentGatewayInfoToJson(PaymentGatewayInfo instance) =>
       'name': instance.name,
       'active': instance.active,
     };
-
-PaymentGatewayInfoPage _$PaymentGatewayInfoPageFromJson(
-  Map<String, dynamic> json,
-) => PaymentGatewayInfoPage(
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => PaymentGatewayInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-);
-
-Map<String, dynamic> _$PaymentGatewayInfoPageToJson(
-  PaymentGatewayInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
 
 ProductDetail _$ProductDetailFromJson(Map<String, dynamic> json) =>
     ProductDetail(
@@ -1461,26 +1041,6 @@ Map<String, dynamic> _$ProductInfoToJson(ProductInfo instance) =>
       'categoryId': instance.categoryId,
     };
 
-ProductInfoPage _$ProductInfoPageFromJson(Map<String, dynamic> json) =>
-    ProductInfoPage(
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => ProductInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-    );
-
-Map<String, dynamic> _$ProductInfoPageToJson(ProductInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 ProjectDetail _$ProjectDetailFromJson(Map<String, dynamic> json) =>
     ProjectDetail(
       (json['id'] as num).toInt(),
@@ -1510,26 +1070,6 @@ Map<String, dynamic> _$ProjectInfoToJson(ProjectInfo instance) =>
       'id': instance.id,
       'code': instance.code,
       'name': instance.name,
-    };
-
-ProjectInfoPage _$ProjectInfoPageFromJson(Map<String, dynamic> json) =>
-    ProjectInfoPage(
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => ProjectInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-    );
-
-Map<String, dynamic> _$ProjectInfoPageToJson(ProjectInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
     };
 
 SalesOrderDetail _$SalesOrderDetailFromJson(Map<String, dynamic> json) =>
@@ -1580,26 +1120,6 @@ Map<String, dynamic> _$SalesOrderInfoToJson(SalesOrderInfo instance) =>
       'status': instance.status,
     };
 
-SalesOrderInfoPage _$SalesOrderInfoPageFromJson(Map<String, dynamic> json) =>
-    SalesOrderInfoPage(
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => SalesOrderInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-    );
-
-Map<String, dynamic> _$SalesOrderInfoPageToJson(SalesOrderInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 SalesOrderLineDetail _$SalesOrderLineDetailFromJson(
   Map<String, dynamic> json,
 ) => SalesOrderLineDetail(
@@ -1643,26 +1163,6 @@ Map<String, dynamic> _$SalesOrderLineInfoToJson(SalesOrderLineInfo instance) =>
       'amount': instance.amount,
       'price': instance.price,
     };
-
-SalesOrderLineInfoPage _$SalesOrderLineInfoPageFromJson(
-  Map<String, dynamic> json,
-) => SalesOrderLineInfoPage(
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => SalesOrderLineInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-);
-
-Map<String, dynamic> _$SalesOrderLineInfoPageToJson(
-  SalesOrderLineInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
 
 SalesOrderStatusSummaryData _$SalesOrderStatusSummaryDataFromJson(
   Map<String, dynamic> json,
@@ -1739,23 +1239,6 @@ Map<String, dynamic> _$SongInfoToJson(SongInfo instance) => <String, dynamic>{
   'imagePath': instance.imagePath,
 };
 
-SongInfoPage _$SongInfoPageFromJson(Map<String, dynamic> json) => SongInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => SongInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$SongInfoPageToJson(SongInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 SupplierDetail _$SupplierDetailFromJson(Map<String, dynamic> json) =>
     SupplierDetail(
         (json['id'] as num).toInt(),
@@ -1798,26 +1281,6 @@ Map<String, dynamic> _$SupplierInfoToJson(SupplierInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-SupplierInfoPage _$SupplierInfoPageFromJson(Map<String, dynamic> json) =>
-    SupplierInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => SupplierInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$SupplierInfoPageToJson(SupplierInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 SupplierTypeInfo _$SupplierTypeInfoFromJson(Map<String, dynamic> json) =>
     SupplierTypeInfo(
       (json['id'] as num).toInt(),
@@ -1831,26 +1294,6 @@ Map<String, dynamic> _$SupplierTypeInfoToJson(SupplierTypeInfo instance) =>
       'code': instance.code,
       'name': instance.name,
     };
-
-SupplierTypeInfoPage _$SupplierTypeInfoPageFromJson(
-  Map<String, dynamic> json,
-) => SupplierTypeInfoPage(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => SupplierTypeInfo.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
-  paginationInfo: json['pagination'] == null
-      ? null
-      : PaginationInfoImpl.fromJson(json['pagination'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$SupplierTypeInfoPageToJson(
-  SupplierTypeInfoPage instance,
-) => <String, dynamic>{
-  'pagination': instance.paginationInfo,
-  'items': instance.items,
-};
 
 SystemLogDetail _$SystemLogDetailFromJson(Map<String, dynamic> json) =>
     SystemLogDetail(
@@ -1882,26 +1325,6 @@ Map<String, dynamic> _$SystemLogInfoToJson(SystemLogInfo instance) =>
       'createDateTime': instance.createDateTime,
       'severity': instance.severity,
       'content': instance.content,
-    };
-
-SystemLogInfoPage _$SystemLogInfoPageFromJson(Map<String, dynamic> json) =>
-    SystemLogInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => SystemLogInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$SystemLogInfoPageToJson(SystemLogInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
     };
 
 SystemReportDetail _$SystemReportDetailFromJson(Map<String, dynamic> json) =>
@@ -1990,26 +1413,6 @@ Map<String, dynamic> _$TeacherInfoToJson(TeacherInfo instance) =>
       'imagePath': instance.imagePath,
     };
 
-TeacherInfoPage _$TeacherInfoPageFromJson(Map<String, dynamic> json) =>
-    TeacherInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => TeacherInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$TeacherInfoPageToJson(TeacherInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
 TeacherPositionInfo _$TeacherPositionInfoFromJson(Map<String, dynamic> json) =>
     TeacherPositionInfo(json['id'] as String, json['name'] as String);
 
@@ -2060,40 +1463,4 @@ Map<String, dynamic> _$UniversityInfoToJson(UniversityInfo instance) =>
       'active': instance.active,
       'locked': instance.locked,
       'imagePath': instance.imagePath,
-    };
-
-UniversityInfoPage _$UniversityInfoPageFromJson(Map<String, dynamic> json) =>
-    UniversityInfoPage(
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map((e) => UniversityInfo.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      paginationInfo: json['pagination'] == null
-          ? null
-          : PaginationInfoImpl.fromJson(
-              json['pagination'] as Map<String, dynamic>,
-            ),
-    );
-
-Map<String, dynamic> _$UniversityInfoPageToJson(UniversityInfoPage instance) =>
-    <String, dynamic>{
-      'pagination': instance.paginationInfo,
-      'items': instance.items,
-    };
-
-PaginationInfoImpl _$PaginationInfoImplFromJson(Map<String, dynamic> json) =>
-    PaginationInfoImpl(
-      currentPage: (json['currentPage'] as num).toInt(),
-      pageSize: (json['pageSize'] as num).toInt(),
-      totalItems: (json['totalItems'] as num).toInt(),
-      totalPages: (json['totalPages'] as num).toInt(),
-    );
-
-Map<String, dynamic> _$PaginationInfoImplToJson(PaginationInfoImpl instance) =>
-    <String, dynamic>{
-      'currentPage': instance.currentPage,
-      'pageSize': instance.pageSize,
-      'totalItems': instance.totalItems,
-      'totalPages': instance.totalPages,
     };

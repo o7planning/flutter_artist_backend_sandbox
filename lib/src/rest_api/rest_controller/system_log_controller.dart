@@ -5,11 +5,26 @@ import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
 
 void systemLogRestApiRegister() {
+  // ListData<int>
+  MockRegistry.register(
+    MockRule(
+      path: '/rest/list/system-log-id/multi-create',
+      method: 'POST',
+      handler: (MockRequest request) async {
+        try {
+          return await createMultiSystemLog(request);
+        } catch (e) {
+          return MockResponseUtils.handleError(e);
+        }
+      },
+    ),
+  );
   MockRegistry.register(
     MockRule(
       path: '/rest/page/system-log-info/search',
@@ -17,6 +32,19 @@ void systemLogRestApiRegister() {
       handler: (MockRequest request) async {
         try {
           return await getSystemLogInfoPage(request);
+        } catch (e) {
+          return MockResponseUtils.handleError(e);
+        }
+      },
+    ),
+  );
+  MockRegistry.register(
+    MockRule(
+      path: '/rest/page/system-log-info/fetch-by-ids',
+      method: 'POST',
+      handler: (MockRequest request) async {
+        try {
+          return await getSystemLogInfoListByIds(request);
         } catch (e) {
           return MockResponseUtils.handleError(e);
         }
@@ -81,12 +109,26 @@ Future<MockResponse> getSystemLogInfoPage(MockRequest request) async {
   PageData<SystemLogInfo> page = pageData.convert(
     converter: (systemLogData) => SystemLogInfo.fromEntity(systemLogData),
   );
-  SystemLogInfoPage p = SystemLogInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
+  return MockResponse.json(pageDataToJson(page));
+}
 
-  return MockResponse.json(p.toJson());
+// *****************************************************************************
+// *****************************************************************************
+
+Future<MockResponse> getSystemLogInfoListByIds(MockRequest request) async {
+  Map<String, dynamic> body = request.body;
+  final List<int> ids = (body['ids'] as List).cast<int>();
+  //
+  final SharedDatabase db = await getSharedDatabase();
+  List<SystemLogData> allSystemLogDatas = await (db.select(
+    db.systemLog,
+  )..where((e) => e.id.isIn(ids))).get();
+  //
+  ListData<SystemLogData> listData = ListData(items: allSystemLogDatas);
+  ListData<SystemLogInfo> page = listData.convert(
+    converter: (systemLogData) => SystemLogInfo.fromEntity(systemLogData),
+  );
+  return MockResponse.json(listDataToJson(page));
 }
 
 // *****************************************************************************
@@ -125,6 +167,28 @@ Future<MockResponse> deleteSystemLog(
   //
   await db.systemLogDAO.deleteById(systemLogId);
   return MockResponse.json({});
+}
+
+// *****************************************************************************
+// *****************************************************************************
+
+Future<MockResponse> createMultiSystemLog(MockRequest request) async {
+  final SharedDatabase db = await getSharedDatabase();
+  //
+  final List<int> systemLogIds = [];
+  for (int i = 0; i < 2; i++) {
+    final systemLogId = await db
+        .into(db.systemLog)
+        .insert(
+          SystemLogCompanion.insert(
+            createDateTime: DateTime.now(),
+            severity: 'info',
+            content: 'Test System Log ${DateTime.now()}',
+          ),
+        );
+    systemLogIds.add(systemLogId);
+  }
+  return MockResponse.json({"items": systemLogIds});
 }
 
 // *****************************************************************************

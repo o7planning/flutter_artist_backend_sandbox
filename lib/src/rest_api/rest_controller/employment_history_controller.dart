@@ -9,6 +9,7 @@ import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
 import '../form/_form_field_error.dart';
 import '../form/employment_history_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -166,11 +167,7 @@ Future<MockResponse> getEmploymentHistoryInfoPage(
       );
     },
   );
-  EmploymentHistoryInfoPage p = EmploymentHistoryInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

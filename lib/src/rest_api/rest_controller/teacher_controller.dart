@@ -7,6 +7,7 @@ import '../../../database.dart';
 import '../../database/joins/teacher_with_other_props.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -106,11 +107,7 @@ Future<MockResponse> getTeacherInfoPage(MockRequest request) async {
       );
     },
   );
-  TeacherInfoPage p = TeacherInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

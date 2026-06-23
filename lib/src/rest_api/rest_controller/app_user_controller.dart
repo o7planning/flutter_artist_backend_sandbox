@@ -1,4 +1,5 @@
 import 'package:drift/extensions/native.dart';
+import 'package:flutter_artist_backend_sandbox/src/rest_api/rest_controller/_to_json.dart';
 import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 
@@ -66,12 +67,7 @@ Future<MockResponse> getAppUserInfoPage(MockRequest request) async {
   PageData<AppUserInfo> page = pageData.convert(
     converter: (appUserData) => AppUserInfo.fromEntity(appUserData),
   );
-  AppUserInfoPage p = AppUserInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

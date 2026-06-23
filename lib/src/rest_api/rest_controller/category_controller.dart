@@ -5,6 +5,7 @@ import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -65,11 +66,8 @@ Future<MockResponse> getCategoryInfoPageAll(MockRequest request) async {
       .map((e) => CategoryInfo.fromEntity(e))
       .toList();
 
-  CategoryInfoPage p = CategoryInfoPage(
-    items: categoryInfos,
-    paginationInfo: null,
-  );
-  return MockResponse.json(p.toJson());
+  ListData<CategoryInfo> p = ListData<CategoryInfo>(items: categoryInfos);
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************
@@ -98,12 +96,7 @@ Future<MockResponse> getCategoryInfoPage(MockRequest request) async {
   PageData<CategoryInfo> page = pageData.convert(
     converter: (categoryData) => CategoryInfo.fromEntity(categoryData),
   );
-  CategoryInfoPage p = CategoryInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

@@ -16,6 +16,7 @@ import '../../utils/mock_response_utils.dart';
 import '../field_mapping/employee_field_mapping.dart';
 import '../form/_form_field_error.dart';
 import '../form/employee_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -215,12 +216,7 @@ Future<MockResponse> getEmployeeInfoPageAdv(MockRequest request) async {
       );
     },
   );
-  EmployeeInfoPage p = EmployeeInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************
@@ -293,12 +289,7 @@ Future<MockResponse> getEmployeeInfoPage(MockRequest request) async {
       );
     },
   );
-  EmployeeInfoPage p = EmployeeInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************
@@ -453,13 +444,7 @@ Future<MockResponse> getEmployeeInfoPageByJSON59ab(MockRequest request) async {
     pageSize: pageSize,
     allItems: allItems,
   );
-
-  EmployeeInfoPage p = EmployeeInfoPage(
-    items: pageData.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(pageData.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(pageData));
 }
 
 Future<MockResponse> getEmployeeInfoPageByJSON59c(MockRequest request) async {
@@ -519,12 +504,5 @@ Future<MockResponse> getEmployeeInfoPageByJSON59c(MockRequest request) async {
     pageSize: pageSize,
     allItems: allItems,
   );
-
-  // 9. Wrap into the standard Artist SDK response format
-  EmployeeInfoPage responsePage = EmployeeInfoPage(
-    items: pageData.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(pageData.paginationInfo),
-  );
-
-  return MockResponse.json(responsePage.toJson());
+  return MockResponse.json(pageDataToJson(pageData));
 }

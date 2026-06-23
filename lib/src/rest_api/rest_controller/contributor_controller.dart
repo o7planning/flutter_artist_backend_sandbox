@@ -1,9 +1,11 @@
 import 'package:drift/drift.dart';
+import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -42,7 +44,7 @@ void contributorRestApiRegister() {
   //
   MockRegistry.register(
     MockRule.regex(
-      pattern: '/rest/action/contributor/add-multi-by-project-id/\\d+',
+      pattern: '/rest/list/contributor-id/add-multi-by-project-id/\\d+',
       method: 'POST',
       handler: (MockRequest request) async {
         try {
@@ -84,7 +86,7 @@ void contributorRestApiRegister() {
 //       .toList();
 //
 //   ContributorInfoPage p = ContributorInfoPage(items: contributorInfos, paginationInfo: null);
-//   return MockResponse.json(p.toJson());
+//   return MockResponse.json(pageDataToJson( p ));
 // }
 
 // *****************************************************************************
@@ -134,12 +136,11 @@ Future<MockResponse> getContributorInfoPage(
     return ContributorInfo.named(id: contributor.id, appUser: appUserInfo);
   }).toList();
   //
-  ContributorInfoPage p = ContributorInfoPage(
+  ListData<ContributorInfo> p = ListData<ContributorInfo>(
     items: contributorInfos,
-    paginationInfo: null,
   );
   //
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************
@@ -151,9 +152,9 @@ Future<MockResponse> addMultiContributors(
 ) async {
   final SharedDatabase db = await getSharedDatabase();
   //
-  await db.contributorDAO.addMultiContributors(projectId);
+  List<int> ids = await db.contributorDAO.addMultiContributors(projectId);
   //
-  return MockResponse.json({});
+  return MockResponse.json({"ids": ids});
 }
 
 // *****************************************************************************

@@ -7,6 +7,7 @@ import '../../../database.dart';
 import '../../database/joins/department_with_company.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -89,11 +90,8 @@ Future<MockResponse> getDepartmentInfoPageByCompanyId(
       .map((d) => DepartmentInfo.fromEntity(d))
       .toList();
 
-  DepartmentInfoPage p = DepartmentInfoPage(
-    items: departmentInfos,
-    paginationInfo: null,
-  );
-  return MockResponse.json(p.toJson());
+  ListData<DepartmentInfo> p = ListData<DepartmentInfo>(items: departmentInfos);
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************
@@ -144,11 +142,7 @@ Future<MockResponse> getDepartmentInfoPage(MockRequest request) async {
       return DepartmentInfo.fromEntity(empWithPos.department);
     },
   );
-  DepartmentInfoPage p = DepartmentInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

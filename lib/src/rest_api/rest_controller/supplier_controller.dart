@@ -12,6 +12,7 @@ import '../../utils/email_checker_utils.dart';
 import '../../utils/mock_response_utils.dart';
 import '../form/_form_field_error.dart';
 import '../form/supplier_form.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -132,11 +133,7 @@ Future<MockResponse> getSupplierInfoPage(MockRequest request) async {
     pageSize: pageSize,
     allItems: list,
   );
-  SupplierInfoPage p = SupplierInfoPage(
-    items: pageData.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(pageData.paginationInfo),
-  );
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(pageData));
 }
 
 // *****************************************************************************

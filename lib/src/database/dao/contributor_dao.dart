@@ -31,10 +31,10 @@ class ContributorDAO extends DatabaseAccessor<SharedDatabase>
     )..where((e) => e.id.equals(contributorId))).go();
   }
 
-  Future<void> addMultiContributors(int projectId) async {
+  Future<List<int>> addMultiContributors(int projectId) async {
     final ProjectData? project = await db.projectDAO.findById(projectId);
     if (project == null) {
-      return;
+      return [];
     }
     final List<ContributorData> contributors = await db.contributorDAO
         .listByProjectId(projectId);
@@ -46,11 +46,12 @@ class ContributorDAO extends DatabaseAccessor<SharedDatabase>
         .toList();
     //
     int i = 0;
+   final List<int> retIds = [];
     for (var appUser in availableAppUsers) {
       if (i++ >= 2) {
         break;
       }
-      await db
+      final contributorId = await db
           .into(db.contributor)
           .insert(
             ContributorCompanion.insert(
@@ -58,6 +59,8 @@ class ContributorDAO extends DatabaseAccessor<SharedDatabase>
               appUserId: appUser.id,
             ),
           );
+      retIds.add(contributorId);
     }
+    return retIds;
   }
 }

@@ -1,8 +1,10 @@
+import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -34,12 +36,11 @@ Future<MockResponse> getBestSellings(MockRequest request, int days) async {
 
   final bestSellings = await db.bestSellingDAO.getBestSellings(days);
 
-  BestSellingDetailPage p = BestSellingDetailPage(
+  ListData<BestSellingDetail> p = ListData<BestSellingDetail>(
     items: bestSellings,
-    paginationInfo: null,
   );
 
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(listDataToJson(p));
 }
 
 // *****************************************************************************

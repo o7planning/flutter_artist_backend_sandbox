@@ -8,6 +8,7 @@ import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 import '../../../database.dart';
 import '../../model/model.dart';
 import '../../utils/mock_response_utils.dart';
+import '_to_json.dart';
 
 // *****************************************************************************
 // *****************************************************************************
@@ -109,12 +110,7 @@ Future<MockResponse> getCountryInfoPage(MockRequest request) async {
   PageData<CountryInfo> page = pageData.convert(
     converter: (countryData) => CountryInfo.fromEntity(countryData),
   );
-  CountryInfoPage p = CountryInfoPage(
-    items: page.items,
-    paginationInfo: PaginationInfoImpl.fromPagination(page.paginationInfo),
-  );
-
-  return MockResponse.json(p.toJson());
+  return MockResponse.json(pageDataToJson(page));
 }
 
 // *****************************************************************************

@@ -7,7 +7,9 @@ class $AlbumTable extends Album with TableInfo<$AlbumTable, AlbumData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $AlbumTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -162,6 +164,7 @@ class $AlbumTable extends Album with TableInfo<$AlbumTable, AlbumData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -177,11 +180,14 @@ class $AlbumTable extends Album with TableInfo<$AlbumTable, AlbumData> {
     description,
     note,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'album';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<AlbumData> instance, {
@@ -291,6 +297,7 @@ class $AlbumTable extends Album with TableInfo<$AlbumTable, AlbumData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   AlbumData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -365,6 +372,7 @@ class AlbumData extends DataClass implements Insertable<AlbumData> {
   final int totalSongCount;
   final String? description;
   final String? note;
+
   const AlbumData({
     required this.id,
     required this.code,
@@ -379,6 +387,7 @@ class AlbumData extends DataClass implements Insertable<AlbumData> {
     this.description,
     this.note,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -444,6 +453,7 @@ class AlbumData extends DataClass implements Insertable<AlbumData> {
       note: serializer.fromJson<String?>(json['note']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -490,6 +500,7 @@ class AlbumData extends DataClass implements Insertable<AlbumData> {
     description: description.present ? description.value : this.description,
     note: note.present ? note.value : this.note,
   );
+
   AlbumData copyWithCompanion(AlbumCompanion data) {
     return AlbumData(
       id: data.id.present ? data.id.value : this.id,
@@ -549,6 +560,7 @@ class AlbumData extends DataClass implements Insertable<AlbumData> {
     description,
     note,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -580,6 +592,7 @@ class AlbumCompanion extends UpdateCompanion<AlbumData> {
   final Value<int> totalSongCount;
   final Value<String?> description;
   final Value<String?> note;
+
   const AlbumCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -594,6 +607,7 @@ class AlbumCompanion extends UpdateCompanion<AlbumData> {
     this.description = const Value.absent(),
     this.note = const Value.absent(),
   });
+
   AlbumCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -615,6 +629,7 @@ class AlbumCompanion extends UpdateCompanion<AlbumData> {
        locked = Value(locked),
        publishedSongCount = Value(publishedSongCount),
        totalSongCount = Value(totalSongCount);
+
   static Insertable<AlbumData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -743,7 +758,9 @@ class $EmployeePositionTable extends EmployeePosition
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $EmployeePositionTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -784,13 +801,17 @@ class $EmployeePositionTable extends EmployeePosition
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, code, name];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'employee_position';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<EmployeePositionData> instance, {
@@ -822,6 +843,7 @@ class $EmployeePositionTable extends EmployeePosition
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   EmployeePositionData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -852,11 +874,13 @@ class EmployeePositionData extends DataClass
   final int id;
   final String code;
   final String name;
+
   const EmployeePositionData({
     required this.id,
     required this.code,
     required this.name,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -885,6 +909,7 @@ class EmployeePositionData extends DataClass
       name: serializer.fromJson<String>(json['name']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -901,6 +926,7 @@ class EmployeePositionData extends DataClass
         code: code ?? this.code,
         name: name ?? this.name,
       );
+
   EmployeePositionData copyWithCompanion(EmployeePositionCompanion data) {
     return EmployeePositionData(
       id: data.id.present ? data.id.value : this.id,
@@ -921,6 +947,7 @@ class EmployeePositionData extends DataClass
 
   @override
   int get hashCode => Object.hash(id, code, name);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -934,17 +961,20 @@ class EmployeePositionCompanion extends UpdateCompanion<EmployeePositionData> {
   final Value<int> id;
   final Value<String> code;
   final Value<String> name;
+
   const EmployeePositionCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
     this.name = const Value.absent(),
   });
+
   EmployeePositionCompanion.insert({
     this.id = const Value.absent(),
     required String code,
     required String name,
   }) : code = Value(code),
        name = Value(name);
+
   static Insertable<EmployeePositionData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -999,7 +1029,9 @@ class $CompanyTable extends Company with TableInfo<$CompanyTable, CompanyData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CompanyTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -1084,6 +1116,7 @@ class $CompanyTable extends Company with TableInfo<$CompanyTable, CompanyData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1093,11 +1126,14 @@ class $CompanyTable extends Company with TableInfo<$CompanyTable, CompanyData> {
     imagePath,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'company';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CompanyData> instance, {
@@ -1153,6 +1189,7 @@ class $CompanyTable extends Company with TableInfo<$CompanyTable, CompanyData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   CompanyData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -1197,6 +1234,7 @@ class CompanyData extends DataClass implements Insertable<CompanyData> {
   final String name;
   final String? imagePath;
   final String? description;
+
   const CompanyData({
     required this.id,
     this.companyIdParent,
@@ -1205,6 +1243,7 @@ class CompanyData extends DataClass implements Insertable<CompanyData> {
     this.imagePath,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1254,6 +1293,7 @@ class CompanyData extends DataClass implements Insertable<CompanyData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -1284,6 +1324,7 @@ class CompanyData extends DataClass implements Insertable<CompanyData> {
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
     description: description.present ? description.value : this.description,
   );
+
   CompanyData copyWithCompanion(CompanyCompanion data) {
     return CompanyData(
       id: data.id.present ? data.id.value : this.id,
@@ -1315,6 +1356,7 @@ class CompanyData extends DataClass implements Insertable<CompanyData> {
   @override
   int get hashCode =>
       Object.hash(id, companyIdParent, code, name, imagePath, description);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1334,6 +1376,7 @@ class CompanyCompanion extends UpdateCompanion<CompanyData> {
   final Value<String> name;
   final Value<String?> imagePath;
   final Value<String?> description;
+
   const CompanyCompanion({
     this.id = const Value.absent(),
     this.companyIdParent = const Value.absent(),
@@ -1342,6 +1385,7 @@ class CompanyCompanion extends UpdateCompanion<CompanyData> {
     this.imagePath = const Value.absent(),
     this.description = const Value.absent(),
   });
+
   CompanyCompanion.insert({
     this.id = const Value.absent(),
     this.companyIdParent = const Value.absent(),
@@ -1351,6 +1395,7 @@ class CompanyCompanion extends UpdateCompanion<CompanyData> {
     this.description = const Value.absent(),
   }) : code = Value(code),
        name = Value(name);
+
   static Insertable<CompanyData> custom({
     Expression<int>? id,
     Expression<int>? companyIdParent,
@@ -1430,7 +1475,9 @@ class $DepartmentTable extends Department
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $DepartmentTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -1526,6 +1573,7 @@ class $DepartmentTable extends Department
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1536,11 +1584,14 @@ class $DepartmentTable extends Department
     imagePath,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'department';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<DepartmentData> instance, {
@@ -1601,6 +1652,7 @@ class $DepartmentTable extends Department
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   DepartmentData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -1650,6 +1702,7 @@ class DepartmentData extends DataClass implements Insertable<DepartmentData> {
   final int? managerId;
   final String? imagePath;
   final String? description;
+
   const DepartmentData({
     required this.id,
     required this.code,
@@ -1659,6 +1712,7 @@ class DepartmentData extends DataClass implements Insertable<DepartmentData> {
     this.imagePath,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1711,6 +1765,7 @@ class DepartmentData extends DataClass implements Insertable<DepartmentData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -1742,6 +1797,7 @@ class DepartmentData extends DataClass implements Insertable<DepartmentData> {
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
     description: description.present ? description.value : this.description,
   );
+
   DepartmentData copyWithCompanion(DepartmentCompanion data) {
     return DepartmentData(
       id: data.id.present ? data.id.value : this.id,
@@ -1773,6 +1829,7 @@ class DepartmentData extends DataClass implements Insertable<DepartmentData> {
   @override
   int get hashCode =>
       Object.hash(id, code, name, companyId, managerId, imagePath, description);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1794,6 +1851,7 @@ class DepartmentCompanion extends UpdateCompanion<DepartmentData> {
   final Value<int?> managerId;
   final Value<String?> imagePath;
   final Value<String?> description;
+
   const DepartmentCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -1803,6 +1861,7 @@ class DepartmentCompanion extends UpdateCompanion<DepartmentData> {
     this.imagePath = const Value.absent(),
     this.description = const Value.absent(),
   });
+
   DepartmentCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -1814,6 +1873,7 @@ class DepartmentCompanion extends UpdateCompanion<DepartmentData> {
   }) : code = Value(code),
        name = Value(name),
        companyId = Value(companyId);
+
   static Insertable<DepartmentData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -1901,7 +1961,9 @@ class $EmployeeTable extends Employee
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $EmployeeTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -2037,6 +2099,7 @@ class $EmployeeTable extends Employee
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2050,11 +2113,14 @@ class $EmployeeTable extends Employee
     imagePath,
     address,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'employee';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<EmployeeData> instance, {
@@ -2144,6 +2210,7 @@ class $EmployeeTable extends Employee
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   EmployeeData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -2208,6 +2275,7 @@ class EmployeeData extends DataClass implements Insertable<EmployeeData> {
   final DateTime hireDate;
   final String? imagePath;
   final String? address;
+
   const EmployeeData({
     required this.id,
     required this.empNumber,
@@ -2220,6 +2288,7 @@ class EmployeeData extends DataClass implements Insertable<EmployeeData> {
     this.imagePath,
     this.address,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2277,6 +2346,7 @@ class EmployeeData extends DataClass implements Insertable<EmployeeData> {
       address: serializer.fromJson<String?>(json['address']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -2317,6 +2387,7 @@ class EmployeeData extends DataClass implements Insertable<EmployeeData> {
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
     address: address.present ? address.value : this.address,
   );
+
   EmployeeData copyWithCompanion(EmployeeCompanion data) {
     return EmployeeData(
       id: data.id.present ? data.id.value : this.id,
@@ -2366,6 +2437,7 @@ class EmployeeData extends DataClass implements Insertable<EmployeeData> {
     imagePath,
     address,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2393,6 +2465,7 @@ class EmployeeCompanion extends UpdateCompanion<EmployeeData> {
   final Value<DateTime> hireDate;
   final Value<String?> imagePath;
   final Value<String?> address;
+
   const EmployeeCompanion({
     this.id = const Value.absent(),
     this.empNumber = const Value.absent(),
@@ -2405,6 +2478,7 @@ class EmployeeCompanion extends UpdateCompanion<EmployeeData> {
     this.imagePath = const Value.absent(),
     this.address = const Value.absent(),
   });
+
   EmployeeCompanion.insert({
     this.id = const Value.absent(),
     required String empNumber,
@@ -2423,6 +2497,7 @@ class EmployeeCompanion extends UpdateCompanion<EmployeeData> {
        departmentId = Value(departmentId),
        birthday = Value(birthday),
        hireDate = Value(hireDate);
+
   static Insertable<EmployeeData> custom({
     Expression<int>? id,
     Expression<String>? empNumber,
@@ -2534,7 +2609,9 @@ class $AppUserTable extends AppUser with TableInfo<$AppUserTable, AppUserData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $AppUserTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -2707,6 +2784,7 @@ class $AppUserTable extends AppUser with TableInfo<$AppUserTable, AppUserData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2722,11 +2800,14 @@ class $AppUserTable extends AppUser with TableInfo<$AppUserTable, AppUserData> {
     isSystemUser,
     imagePath,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'app_user';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<AppUserData> instance, {
@@ -2834,6 +2915,7 @@ class $AppUserTable extends AppUser with TableInfo<$AppUserTable, AppUserData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   AppUserData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -2908,6 +2990,7 @@ class AppUserData extends DataClass implements Insertable<AppUserData> {
   final DateTime? lastActiveDatetime;
   final bool isSystemUser;
   final String? imagePath;
+
   const AppUserData({
     required this.id,
     required this.userName,
@@ -2922,6 +3005,7 @@ class AppUserData extends DataClass implements Insertable<AppUserData> {
     required this.isSystemUser,
     this.imagePath,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2995,6 +3079,7 @@ class AppUserData extends DataClass implements Insertable<AppUserData> {
       imagePath: serializer.fromJson<String?>(json['imagePath']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -3043,6 +3128,7 @@ class AppUserData extends DataClass implements Insertable<AppUserData> {
     isSystemUser: isSystemUser ?? this.isSystemUser,
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
   );
+
   AppUserData copyWithCompanion(AppUserCompanion data) {
     return AppUserData(
       id: data.id.present ? data.id.value : this.id,
@@ -3104,6 +3190,7 @@ class AppUserData extends DataClass implements Insertable<AppUserData> {
     isSystemUser,
     imagePath,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3135,6 +3222,7 @@ class AppUserCompanion extends UpdateCompanion<AppUserData> {
   final Value<DateTime?> lastActiveDatetime;
   final Value<bool> isSystemUser;
   final Value<String?> imagePath;
+
   const AppUserCompanion({
     this.id = const Value.absent(),
     this.userName = const Value.absent(),
@@ -3149,6 +3237,7 @@ class AppUserCompanion extends UpdateCompanion<AppUserData> {
     this.isSystemUser = const Value.absent(),
     this.imagePath = const Value.absent(),
   });
+
   AppUserCompanion.insert({
     this.id = const Value.absent(),
     required String userName,
@@ -3169,6 +3258,7 @@ class AppUserCompanion extends UpdateCompanion<AppUserData> {
        enabled = Value(enabled),
        activated = Value(activated),
        isSystemUser = Value(isSystemUser);
+
   static Insertable<AppUserData> custom({
     Expression<int>? id,
     Expression<String>? userName,
@@ -3298,7 +3388,9 @@ class $BookTable extends Book with TableInfo<$BookTable, BookData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $BookTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -3417,6 +3509,7 @@ class $BookTable extends Book with TableInfo<$BookTable, BookData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3429,11 +3522,14 @@ class $BookTable extends Book with TableInfo<$BookTable, BookData> {
     description,
     note,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'book';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<BookData> instance, {
@@ -3510,6 +3606,7 @@ class $BookTable extends Book with TableInfo<$BookTable, BookData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   BookData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -3569,6 +3666,7 @@ class BookData extends DataClass implements Insertable<BookData> {
   final String? imagePath;
   final String? description;
   final String? note;
+
   const BookData({
     required this.id,
     required this.code,
@@ -3580,6 +3678,7 @@ class BookData extends DataClass implements Insertable<BookData> {
     this.description,
     this.note,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -3636,6 +3735,7 @@ class BookData extends DataClass implements Insertable<BookData> {
       note: serializer.fromJson<String?>(json['note']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -3673,6 +3773,7 @@ class BookData extends DataClass implements Insertable<BookData> {
     description: description.present ? description.value : this.description,
     note: note.present ? note.value : this.note,
   );
+
   BookData copyWithCompanion(BookCompanion data) {
     return BookData(
       id: data.id.present ? data.id.value : this.id,
@@ -3717,6 +3818,7 @@ class BookData extends DataClass implements Insertable<BookData> {
     description,
     note,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3742,6 +3844,7 @@ class BookCompanion extends UpdateCompanion<BookData> {
   final Value<String?> imagePath;
   final Value<String?> description;
   final Value<String?> note;
+
   const BookCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -3753,6 +3856,7 @@ class BookCompanion extends UpdateCompanion<BookData> {
     this.description = const Value.absent(),
     this.note = const Value.absent(),
   });
+
   BookCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -3768,6 +3872,7 @@ class BookCompanion extends UpdateCompanion<BookData> {
        seqNum = Value(seqNum),
        published = Value(published),
        locked = Value(locked);
+
   static Insertable<BookData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -3871,7 +3976,9 @@ class $CategoryTable extends Category
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CategoryTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -3942,6 +4049,7 @@ class $CategoryTable extends Category
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3950,11 +4058,14 @@ class $CategoryTable extends Category
     imagePath,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'category';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CategoryData> instance, {
@@ -4001,6 +4112,7 @@ class $CategoryTable extends Category
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   CategoryData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -4040,6 +4152,7 @@ class CategoryData extends DataClass implements Insertable<CategoryData> {
   final String name;
   final String? imagePath;
   final String? description;
+
   const CategoryData({
     required this.id,
     required this.code,
@@ -4047,6 +4160,7 @@ class CategoryData extends DataClass implements Insertable<CategoryData> {
     this.imagePath,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4089,6 +4203,7 @@ class CategoryData extends DataClass implements Insertable<CategoryData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -4114,6 +4229,7 @@ class CategoryData extends DataClass implements Insertable<CategoryData> {
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
     description: description.present ? description.value : this.description,
   );
+
   CategoryData copyWithCompanion(CategoryCompanion data) {
     return CategoryData(
       id: data.id.present ? data.id.value : this.id,
@@ -4140,6 +4256,7 @@ class CategoryData extends DataClass implements Insertable<CategoryData> {
 
   @override
   int get hashCode => Object.hash(id, code, name, imagePath, description);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4157,6 +4274,7 @@ class CategoryCompanion extends UpdateCompanion<CategoryData> {
   final Value<String> name;
   final Value<String?> imagePath;
   final Value<String?> description;
+
   const CategoryCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -4164,6 +4282,7 @@ class CategoryCompanion extends UpdateCompanion<CategoryData> {
     this.imagePath = const Value.absent(),
     this.description = const Value.absent(),
   });
+
   CategoryCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -4172,6 +4291,7 @@ class CategoryCompanion extends UpdateCompanion<CategoryData> {
     this.description = const Value.absent(),
   }) : code = Value(code),
        name = Value(name);
+
   static Insertable<CategoryData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -4242,7 +4362,9 @@ class $CountryTable extends Country with TableInfo<$CountryTable, CountryData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CountryTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -4387,6 +4509,7 @@ class $CountryTable extends Country with TableInfo<$CountryTable, CountryData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4401,11 +4524,14 @@ class $CountryTable extends Country with TableInfo<$CountryTable, CountryData> {
     gdp,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'country';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CountryData> instance, {
@@ -4508,6 +4634,7 @@ class $CountryTable extends Country with TableInfo<$CountryTable, CountryData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   CountryData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -4577,6 +4704,7 @@ class CountryData extends DataClass implements Insertable<CountryData> {
   final int area;
   final double? gdp;
   final String? description;
+
   const CountryData({
     required this.id,
     required this.code,
@@ -4590,6 +4718,7 @@ class CountryData extends DataClass implements Insertable<CountryData> {
     this.gdp,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4648,6 +4777,7 @@ class CountryData extends DataClass implements Insertable<CountryData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -4691,6 +4821,7 @@ class CountryData extends DataClass implements Insertable<CountryData> {
     gdp: gdp.present ? gdp.value : this.gdp,
     description: description.present ? description.value : this.description,
   );
+
   CountryData copyWithCompanion(CountryCompanion data) {
     return CountryData(
       id: data.id.present ? data.id.value : this.id,
@@ -4747,6 +4878,7 @@ class CountryData extends DataClass implements Insertable<CountryData> {
     gdp,
     description,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4777,6 +4909,7 @@ class CountryCompanion extends UpdateCompanion<CountryData> {
   final Value<double?> gdp;
   final Value<String?> description;
   final Value<int> rowid;
+
   const CountryCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -4791,6 +4924,7 @@ class CountryCompanion extends UpdateCompanion<CountryData> {
     this.description = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   CountryCompanion.insert({
     required String id,
     required String code,
@@ -4813,6 +4947,7 @@ class CountryCompanion extends UpdateCompanion<CountryData> {
        isoCode3 = Value(isoCode3),
        population = Value(population),
        area = Value(area);
+
   static Insertable<CountryData> custom({
     Expression<String>? id,
     Expression<String>? code,
@@ -4940,7 +5075,9 @@ class $CouponTypeTable extends CouponType
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CouponTypeTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -4968,13 +5105,17 @@ class $CouponTypeTable extends CouponType
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, name];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'coupon_type';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CouponTypeData> instance, {
@@ -5000,6 +5141,7 @@ class $CouponTypeTable extends CouponType
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   CouponTypeData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5024,7 +5166,9 @@ class $CouponTypeTable extends CouponType
 class CouponTypeData extends DataClass implements Insertable<CouponTypeData> {
   final String id;
   final String name;
+
   const CouponTypeData({required this.id, required this.name});
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5047,6 +5191,7 @@ class CouponTypeData extends DataClass implements Insertable<CouponTypeData> {
       name: serializer.fromJson<String>(json['name']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -5058,6 +5203,7 @@ class CouponTypeData extends DataClass implements Insertable<CouponTypeData> {
 
   CouponTypeData copyWith({String? id, String? name}) =>
       CouponTypeData(id: id ?? this.id, name: name ?? this.name);
+
   CouponTypeData copyWithCompanion(CouponTypeCompanion data) {
     return CouponTypeData(
       id: data.id.present ? data.id.value : this.id,
@@ -5076,6 +5222,7 @@ class CouponTypeData extends DataClass implements Insertable<CouponTypeData> {
 
   @override
   int get hashCode => Object.hash(id, name);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5088,17 +5235,20 @@ class CouponTypeCompanion extends UpdateCompanion<CouponTypeData> {
   final Value<String> id;
   final Value<String> name;
   final Value<int> rowid;
+
   const CouponTypeCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   CouponTypeCompanion.insert({
     required String id,
     required String name,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name);
+
   static Insertable<CouponTypeData> custom({
     Expression<String>? id,
     Expression<String>? name,
@@ -5153,7 +5303,9 @@ class $CouponTable extends Coupon with TableInfo<$CouponTable, CouponData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CouponTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -5237,6 +5389,7 @@ class $CouponTable extends Coupon with TableInfo<$CouponTable, CouponData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5246,11 +5399,14 @@ class $CouponTable extends Coupon with TableInfo<$CouponTable, CouponData> {
     type,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'coupon';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CouponData> instance, {
@@ -5307,6 +5463,7 @@ class $CouponTable extends Coupon with TableInfo<$CouponTable, CouponData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   CouponData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5351,6 +5508,7 @@ class CouponData extends DataClass implements Insertable<CouponData> {
   final bool active;
   final String type;
   final String? description;
+
   const CouponData({
     required this.id,
     required this.code,
@@ -5359,6 +5517,7 @@ class CouponData extends DataClass implements Insertable<CouponData> {
     required this.type,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5400,6 +5559,7 @@ class CouponData extends DataClass implements Insertable<CouponData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -5428,6 +5588,7 @@ class CouponData extends DataClass implements Insertable<CouponData> {
     type: type ?? this.type,
     description: description.present ? description.value : this.description,
   );
+
   CouponData copyWithCompanion(CouponCompanion data) {
     return CouponData(
       id: data.id.present ? data.id.value : this.id,
@@ -5456,6 +5617,7 @@ class CouponData extends DataClass implements Insertable<CouponData> {
 
   @override
   int get hashCode => Object.hash(id, code, name, active, type, description);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5475,6 +5637,7 @@ class CouponCompanion extends UpdateCompanion<CouponData> {
   final Value<bool> active;
   final Value<String> type;
   final Value<String?> description;
+
   const CouponCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -5483,6 +5646,7 @@ class CouponCompanion extends UpdateCompanion<CouponData> {
     this.type = const Value.absent(),
     this.description = const Value.absent(),
   });
+
   CouponCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -5494,6 +5658,7 @@ class CouponCompanion extends UpdateCompanion<CouponData> {
        name = Value(name),
        active = Value(active),
        type = Value(type);
+
   static Insertable<CouponData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -5573,7 +5738,9 @@ class $CurrencyTable extends Currency
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CurrencyTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -5629,13 +5796,17 @@ class $CurrencyTable extends Currency
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, symbol, name, description];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'currency';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CurrencyData> instance, {
@@ -5678,6 +5849,7 @@ class $CurrencyTable extends Currency
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   CurrencyData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5712,12 +5884,14 @@ class CurrencyData extends DataClass implements Insertable<CurrencyData> {
   final String symbol;
   final String name;
   final String? description;
+
   const CurrencyData({
     required this.id,
     required this.symbol,
     required this.name,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5753,6 +5927,7 @@ class CurrencyData extends DataClass implements Insertable<CurrencyData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -5775,6 +5950,7 @@ class CurrencyData extends DataClass implements Insertable<CurrencyData> {
     name: name ?? this.name,
     description: description.present ? description.value : this.description,
   );
+
   CurrencyData copyWithCompanion(CurrencyCompanion data) {
     return CurrencyData(
       id: data.id.present ? data.id.value : this.id,
@@ -5799,6 +5975,7 @@ class CurrencyData extends DataClass implements Insertable<CurrencyData> {
 
   @override
   int get hashCode => Object.hash(id, symbol, name, description);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5815,6 +5992,7 @@ class CurrencyCompanion extends UpdateCompanion<CurrencyData> {
   final Value<String> name;
   final Value<String?> description;
   final Value<int> rowid;
+
   const CurrencyCompanion({
     this.id = const Value.absent(),
     this.symbol = const Value.absent(),
@@ -5822,6 +6000,7 @@ class CurrencyCompanion extends UpdateCompanion<CurrencyData> {
     this.description = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   CurrencyCompanion.insert({
     required String id,
     required String symbol,
@@ -5831,6 +6010,7 @@ class CurrencyCompanion extends UpdateCompanion<CurrencyData> {
   }) : id = Value(id),
        symbol = Value(symbol),
        name = Value(name);
+
   static Insertable<CurrencyData> custom({
     Expression<String>? id,
     Expression<String>? symbol,
@@ -5902,7 +6082,9 @@ class $CustomerTable extends Customer
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $CustomerTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -6012,6 +6194,7 @@ class $CustomerTable extends Customer
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -6023,11 +6206,14 @@ class $CustomerTable extends Customer
     email,
     imagePath,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'customer';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<CustomerData> instance, {
@@ -6093,6 +6279,7 @@ class $CustomerTable extends Customer
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   CustomerData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -6147,6 +6334,7 @@ class CustomerData extends DataClass implements Insertable<CustomerData> {
   final String? phone;
   final String email;
   final String? imagePath;
+
   const CustomerData({
     required this.id,
     required this.code,
@@ -6157,6 +6345,7 @@ class CustomerData extends DataClass implements Insertable<CustomerData> {
     required this.email,
     this.imagePath,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -6212,6 +6401,7 @@ class CustomerData extends DataClass implements Insertable<CustomerData> {
       imagePath: serializer.fromJson<String?>(json['imagePath']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -6246,6 +6436,7 @@ class CustomerData extends DataClass implements Insertable<CustomerData> {
     email: email ?? this.email,
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
   );
+
   CustomerData copyWithCompanion(CustomerCompanion data) {
     return CustomerData(
       id: data.id.present ? data.id.value : this.id,
@@ -6277,6 +6468,7 @@ class CustomerData extends DataClass implements Insertable<CustomerData> {
   @override
   int get hashCode =>
       Object.hash(id, code, name, vip, address, phone, email, imagePath);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6300,6 +6492,7 @@ class CustomerCompanion extends UpdateCompanion<CustomerData> {
   final Value<String?> phone;
   final Value<String> email;
   final Value<String?> imagePath;
+
   const CustomerCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -6310,6 +6503,7 @@ class CustomerCompanion extends UpdateCompanion<CustomerData> {
     this.email = const Value.absent(),
     this.imagePath = const Value.absent(),
   });
+
   CustomerCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -6323,6 +6517,7 @@ class CustomerCompanion extends UpdateCompanion<CustomerData> {
        name = Value(name),
        vip = Value(vip),
        email = Value(email);
+
   static Insertable<CustomerData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -6418,7 +6613,9 @@ class $EmploymentHistoryTable extends EmploymentHistory
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $EmploymentHistoryTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -6507,6 +6704,7 @@ class $EmploymentHistoryTable extends EmploymentHistory
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -6517,11 +6715,14 @@ class $EmploymentHistoryTable extends EmploymentHistory
     fromDate,
     toDate,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'employment_history';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<EmploymentHistoryData> instance, {
@@ -6591,6 +6792,7 @@ class $EmploymentHistoryTable extends EmploymentHistory
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   EmploymentHistoryData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -6641,6 +6843,7 @@ class EmploymentHistoryData extends DataClass
   final int companyId;
   final DateTime fromDate;
   final DateTime toDate;
+
   const EmploymentHistoryData({
     required this.id,
     required this.employeeId,
@@ -6650,6 +6853,7 @@ class EmploymentHistoryData extends DataClass
     required this.fromDate,
     required this.toDate,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -6690,6 +6894,7 @@ class EmploymentHistoryData extends DataClass
       toDate: serializer.fromJson<DateTime>(json['toDate']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -6721,6 +6926,7 @@ class EmploymentHistoryData extends DataClass
     fromDate: fromDate ?? this.fromDate,
     toDate: toDate ?? this.toDate,
   );
+
   EmploymentHistoryData copyWithCompanion(EmploymentHistoryCompanion data) {
     return EmploymentHistoryData(
       id: data.id.present ? data.id.value : this.id,
@@ -6763,6 +6969,7 @@ class EmploymentHistoryData extends DataClass
     fromDate,
     toDate,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6785,6 +6992,7 @@ class EmploymentHistoryCompanion
   final Value<int> companyId;
   final Value<DateTime> fromDate;
   final Value<DateTime> toDate;
+
   const EmploymentHistoryCompanion({
     this.id = const Value.absent(),
     this.employeeId = const Value.absent(),
@@ -6794,6 +7002,7 @@ class EmploymentHistoryCompanion
     this.fromDate = const Value.absent(),
     this.toDate = const Value.absent(),
   });
+
   EmploymentHistoryCompanion.insert({
     this.id = const Value.absent(),
     required int employeeId,
@@ -6808,6 +7017,7 @@ class EmploymentHistoryCompanion
        companyId = Value(companyId),
        fromDate = Value(fromDate),
        toDate = Value(toDate);
+
   static Insertable<EmploymentHistoryData> custom({
     Expression<int>? id,
     Expression<int>? employeeId,
@@ -6896,7 +7106,9 @@ class $FootballPlayerTable extends FootballPlayer
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $FootballPlayerTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -6984,6 +7196,7 @@ class $FootballPlayerTable extends FootballPlayer
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -6993,11 +7206,14 @@ class $FootballPlayerTable extends FootballPlayer
     imagePath,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'football_player';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<FootballPlayerData> instance, {
@@ -7052,6 +7268,7 @@ class $FootballPlayerTable extends FootballPlayer
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   FootballPlayerData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -7097,6 +7314,7 @@ class FootballPlayerData extends DataClass
   final String countryId;
   final String? imagePath;
   final String? description;
+
   const FootballPlayerData({
     required this.id,
     required this.fullName,
@@ -7105,6 +7323,7 @@ class FootballPlayerData extends DataClass
     this.imagePath,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -7150,6 +7369,7 @@ class FootballPlayerData extends DataClass
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -7178,6 +7398,7 @@ class FootballPlayerData extends DataClass
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
     description: description.present ? description.value : this.description,
   );
+
   FootballPlayerData copyWithCompanion(FootballPlayerCompanion data) {
     return FootballPlayerData(
       id: data.id.present ? data.id.value : this.id,
@@ -7207,6 +7428,7 @@ class FootballPlayerData extends DataClass
   @override
   int get hashCode =>
       Object.hash(id, fullName, birthday, countryId, imagePath, description);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -7226,6 +7448,7 @@ class FootballPlayerCompanion extends UpdateCompanion<FootballPlayerData> {
   final Value<String> countryId;
   final Value<String?> imagePath;
   final Value<String?> description;
+
   const FootballPlayerCompanion({
     this.id = const Value.absent(),
     this.fullName = const Value.absent(),
@@ -7234,6 +7457,7 @@ class FootballPlayerCompanion extends UpdateCompanion<FootballPlayerData> {
     this.imagePath = const Value.absent(),
     this.description = const Value.absent(),
   });
+
   FootballPlayerCompanion.insert({
     this.id = const Value.absent(),
     required String fullName,
@@ -7244,6 +7468,7 @@ class FootballPlayerCompanion extends UpdateCompanion<FootballPlayerData> {
   }) : fullName = Value(fullName),
        birthday = Value(birthday),
        countryId = Value(countryId);
+
   static Insertable<FootballPlayerData> custom({
     Expression<int>? id,
     Expression<String>? fullName,
@@ -7322,7 +7547,9 @@ class $GenderTable extends Gender with TableInfo<$GenderTable, GenderData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $GenderTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -7350,13 +7577,17 @@ class $GenderTable extends Gender with TableInfo<$GenderTable, GenderData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, name];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'gender';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<GenderData> instance, {
@@ -7382,6 +7613,7 @@ class $GenderTable extends Gender with TableInfo<$GenderTable, GenderData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   GenderData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -7406,7 +7638,9 @@ class $GenderTable extends Gender with TableInfo<$GenderTable, GenderData> {
 class GenderData extends DataClass implements Insertable<GenderData> {
   final String id;
   final String name;
+
   const GenderData({required this.id, required this.name});
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -7429,6 +7663,7 @@ class GenderData extends DataClass implements Insertable<GenderData> {
       name: serializer.fromJson<String>(json['name']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -7440,6 +7675,7 @@ class GenderData extends DataClass implements Insertable<GenderData> {
 
   GenderData copyWith({String? id, String? name}) =>
       GenderData(id: id ?? this.id, name: name ?? this.name);
+
   GenderData copyWithCompanion(GenderCompanion data) {
     return GenderData(
       id: data.id.present ? data.id.value : this.id,
@@ -7458,6 +7694,7 @@ class GenderData extends DataClass implements Insertable<GenderData> {
 
   @override
   int get hashCode => Object.hash(id, name);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -7468,17 +7705,20 @@ class GenderCompanion extends UpdateCompanion<GenderData> {
   final Value<String> id;
   final Value<String> name;
   final Value<int> rowid;
+
   const GenderCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   GenderCompanion.insert({
     required String id,
     required String name,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name);
+
   static Insertable<GenderData> custom({
     Expression<String>? id,
     Expression<String>? name,
@@ -7534,7 +7774,9 @@ class $LanguageTable extends Language
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $LanguageTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -7586,13 +7828,17 @@ class $LanguageTable extends Language
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, name, nameInEnglish, seqNum];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'language';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<LanguageData> instance, {
@@ -7637,6 +7883,7 @@ class $LanguageTable extends Language
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   LanguageData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -7671,12 +7918,14 @@ class LanguageData extends DataClass implements Insertable<LanguageData> {
   final String name;
   final String nameInEnglish;
   final int seqNum;
+
   const LanguageData({
     required this.id,
     required this.name,
     required this.nameInEnglish,
     required this.seqNum,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -7708,6 +7957,7 @@ class LanguageData extends DataClass implements Insertable<LanguageData> {
       seqNum: serializer.fromJson<int>(json['seqNum']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -7730,6 +7980,7 @@ class LanguageData extends DataClass implements Insertable<LanguageData> {
     nameInEnglish: nameInEnglish ?? this.nameInEnglish,
     seqNum: seqNum ?? this.seqNum,
   );
+
   LanguageData copyWithCompanion(LanguageCompanion data) {
     return LanguageData(
       id: data.id.present ? data.id.value : this.id,
@@ -7754,6 +8005,7 @@ class LanguageData extends DataClass implements Insertable<LanguageData> {
 
   @override
   int get hashCode => Object.hash(id, name, nameInEnglish, seqNum);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -7770,6 +8022,7 @@ class LanguageCompanion extends UpdateCompanion<LanguageData> {
   final Value<String> nameInEnglish;
   final Value<int> seqNum;
   final Value<int> rowid;
+
   const LanguageCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -7777,6 +8030,7 @@ class LanguageCompanion extends UpdateCompanion<LanguageData> {
     this.seqNum = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   LanguageCompanion.insert({
     required String id,
     required String name,
@@ -7787,6 +8041,7 @@ class LanguageCompanion extends UpdateCompanion<LanguageData> {
        name = Value(name),
        nameInEnglish = Value(nameInEnglish),
        seqNum = Value(seqNum);
+
   static Insertable<LanguageData> custom({
     Expression<String>? id,
     Expression<String>? name,
@@ -7857,7 +8112,9 @@ class $LessonTable extends Lesson with TableInfo<$LessonTable, LessonData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $LessonTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -8000,6 +8257,7 @@ class $LessonTable extends Lesson with TableInfo<$LessonTable, LessonData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -8014,11 +8272,14 @@ class $LessonTable extends Lesson with TableInfo<$LessonTable, LessonData> {
     description,
     note,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'lesson';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<LessonData> instance, {
@@ -8115,6 +8376,7 @@ class $LessonTable extends Lesson with TableInfo<$LessonTable, LessonData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   LessonData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -8184,6 +8446,7 @@ class LessonData extends DataClass implements Insertable<LessonData> {
   final int bookId;
   final String? description;
   final String? note;
+
   const LessonData({
     required this.id,
     required this.title,
@@ -8197,6 +8460,7 @@ class LessonData extends DataClass implements Insertable<LessonData> {
     this.description,
     this.note,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -8263,6 +8527,7 @@ class LessonData extends DataClass implements Insertable<LessonData> {
       note: serializer.fromJson<String?>(json['note']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -8306,6 +8571,7 @@ class LessonData extends DataClass implements Insertable<LessonData> {
     description: description.present ? description.value : this.description,
     note: note.present ? note.value : this.note,
   );
+
   LessonData copyWithCompanion(LessonCompanion data) {
     return LessonData(
       id: data.id.present ? data.id.value : this.id,
@@ -8360,6 +8626,7 @@ class LessonData extends DataClass implements Insertable<LessonData> {
     description,
     note,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8389,6 +8656,7 @@ class LessonCompanion extends UpdateCompanion<LessonData> {
   final Value<int> bookId;
   final Value<String?> description;
   final Value<String?> note;
+
   const LessonCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
@@ -8402,6 +8670,7 @@ class LessonCompanion extends UpdateCompanion<LessonData> {
     this.description = const Value.absent(),
     this.note = const Value.absent(),
   });
+
   LessonCompanion.insert({
     this.id = const Value.absent(),
     required String title,
@@ -8420,6 +8689,7 @@ class LessonCompanion extends UpdateCompanion<LessonData> {
        locked = Value(locked),
        published = Value(published),
        bookId = Value(bookId);
+
   static Insertable<LessonData> custom({
     Expression<int>? id,
     Expression<String>? title,
@@ -8538,7 +8808,9 @@ class $NoteTable extends Note with TableInfo<$NoteTable, NoteData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $NoteTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -8607,6 +8879,7 @@ class $NoteTable extends Note with TableInfo<$NoteTable, NoteData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -8615,11 +8888,14 @@ class $NoteTable extends Note with TableInfo<$NoteTable, NoteData> {
     createDateTime,
     colorCode,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'note';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<NoteData> instance, {
@@ -8670,6 +8946,7 @@ class $NoteTable extends Note with TableInfo<$NoteTable, NoteData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   NoteData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -8709,6 +8986,7 @@ class NoteData extends DataClass implements Insertable<NoteData> {
   final String content;
   final DateTime createDateTime;
   final String colorCode;
+
   const NoteData({
     required this.id,
     required this.title,
@@ -8716,6 +8994,7 @@ class NoteData extends DataClass implements Insertable<NoteData> {
     required this.createDateTime,
     required this.colorCode,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -8750,6 +9029,7 @@ class NoteData extends DataClass implements Insertable<NoteData> {
       colorCode: serializer.fromJson<String>(json['colorCode']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -8775,6 +9055,7 @@ class NoteData extends DataClass implements Insertable<NoteData> {
     createDateTime: createDateTime ?? this.createDateTime,
     colorCode: colorCode ?? this.colorCode,
   );
+
   NoteData copyWithCompanion(NoteCompanion data) {
     return NoteData(
       id: data.id.present ? data.id.value : this.id,
@@ -8802,6 +9083,7 @@ class NoteData extends DataClass implements Insertable<NoteData> {
   @override
   int get hashCode =>
       Object.hash(id, title, content, createDateTime, colorCode);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8819,6 +9101,7 @@ class NoteCompanion extends UpdateCompanion<NoteData> {
   final Value<String> content;
   final Value<DateTime> createDateTime;
   final Value<String> colorCode;
+
   const NoteCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
@@ -8826,6 +9109,7 @@ class NoteCompanion extends UpdateCompanion<NoteData> {
     this.createDateTime = const Value.absent(),
     this.colorCode = const Value.absent(),
   });
+
   NoteCompanion.insert({
     this.id = const Value.absent(),
     required String title,
@@ -8836,6 +9120,7 @@ class NoteCompanion extends UpdateCompanion<NoteData> {
        content = Value(content),
        createDateTime = Value(createDateTime),
        colorCode = Value(colorCode);
+
   static Insertable<NoteData> custom({
     Expression<int>? id,
     Expression<String>? title,
@@ -8907,7 +9192,9 @@ class $NotificationMessageTable extends NotificationMessage
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $NotificationMessageTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -8986,6 +9273,7 @@ class $NotificationMessageTable extends NotificationMessage
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -8995,11 +9283,14 @@ class $NotificationMessageTable extends NotificationMessage
     read,
     type,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'notification_message';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<NotificationMessageData> instance, {
@@ -9058,6 +9349,7 @@ class $NotificationMessageTable extends NotificationMessage
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   NotificationMessageData map(
     Map<String, dynamic> data, {
@@ -9106,6 +9398,7 @@ class NotificationMessageData extends DataClass
   final DateTime createDateTime;
   final bool read;
   final String type;
+
   const NotificationMessageData({
     required this.id,
     required this.title,
@@ -9114,6 +9407,7 @@ class NotificationMessageData extends DataClass
     required this.read,
     required this.type,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -9151,6 +9445,7 @@ class NotificationMessageData extends DataClass
       type: serializer.fromJson<String>(json['type']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -9179,6 +9474,7 @@ class NotificationMessageData extends DataClass
     read: read ?? this.read,
     type: type ?? this.type,
   );
+
   NotificationMessageData copyWithCompanion(NotificationMessageCompanion data) {
     return NotificationMessageData(
       id: data.id.present ? data.id.value : this.id,
@@ -9208,6 +9504,7 @@ class NotificationMessageData extends DataClass
   @override
   int get hashCode =>
       Object.hash(id, title, message, createDateTime, read, type);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -9228,6 +9525,7 @@ class NotificationMessageCompanion
   final Value<DateTime> createDateTime;
   final Value<bool> read;
   final Value<String> type;
+
   const NotificationMessageCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
@@ -9236,6 +9534,7 @@ class NotificationMessageCompanion
     this.read = const Value.absent(),
     this.type = const Value.absent(),
   });
+
   NotificationMessageCompanion.insert({
     this.id = const Value.absent(),
     required String title,
@@ -9248,6 +9547,7 @@ class NotificationMessageCompanion
        createDateTime = Value(createDateTime),
        read = Value(read),
        type = Value(type);
+
   static Insertable<NotificationMessageData> custom({
     Expression<int>? id,
     Expression<String>? title,
@@ -9327,7 +9627,9 @@ class $PaymentGatewayTable extends PaymentGateway
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $PaymentGatewayTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -9367,13 +9669,17 @@ class $PaymentGatewayTable extends PaymentGateway
       'CHECK ("active" IN (0, 1))',
     ),
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, name, active];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'payment_gateway';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<PaymentGatewayData> instance, {
@@ -9407,6 +9713,7 @@ class $PaymentGatewayTable extends PaymentGateway
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   PaymentGatewayData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -9437,11 +9744,13 @@ class PaymentGatewayData extends DataClass
   final String id;
   final String name;
   final bool active;
+
   const PaymentGatewayData({
     required this.id,
     required this.name,
     required this.active,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -9470,6 +9779,7 @@ class PaymentGatewayData extends DataClass
       active: serializer.fromJson<bool>(json['active']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -9486,6 +9796,7 @@ class PaymentGatewayData extends DataClass
         name: name ?? this.name,
         active: active ?? this.active,
       );
+
   PaymentGatewayData copyWithCompanion(PaymentGatewayCompanion data) {
     return PaymentGatewayData(
       id: data.id.present ? data.id.value : this.id,
@@ -9506,6 +9817,7 @@ class PaymentGatewayData extends DataClass
 
   @override
   int get hashCode => Object.hash(id, name, active);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -9520,12 +9832,14 @@ class PaymentGatewayCompanion extends UpdateCompanion<PaymentGatewayData> {
   final Value<String> name;
   final Value<bool> active;
   final Value<int> rowid;
+
   const PaymentGatewayCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.active = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   PaymentGatewayCompanion.insert({
     required String id,
     required String name,
@@ -9534,6 +9848,7 @@ class PaymentGatewayCompanion extends UpdateCompanion<PaymentGatewayData> {
   }) : id = Value(id),
        name = Value(name),
        active = Value(active);
+
   static Insertable<PaymentGatewayData> custom({
     Expression<String>? id,
     Expression<String>? name,
@@ -9596,7 +9911,9 @@ class $ProductTable extends Product with TableInfo<$ProductTable, ProductData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $ProductTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -9710,6 +10027,7 @@ class $ProductTable extends Product with TableInfo<$ProductTable, ProductData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -9722,11 +10040,14 @@ class $ProductTable extends Product with TableInfo<$ProductTable, ProductData> {
     taxRate,
     description,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'product';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<ProductData> instance, {
@@ -9808,6 +10129,7 @@ class $ProductTable extends Product with TableInfo<$ProductTable, ProductData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   ProductData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -9867,6 +10189,7 @@ class ProductData extends DataClass implements Insertable<ProductData> {
   final double estimatedInputPrice;
   final double taxRate;
   final String? description;
+
   const ProductData({
     required this.id,
     required this.name,
@@ -9878,6 +10201,7 @@ class ProductData extends DataClass implements Insertable<ProductData> {
     required this.taxRate,
     this.description,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -9934,6 +10258,7 @@ class ProductData extends DataClass implements Insertable<ProductData> {
       description: serializer.fromJson<String?>(json['description']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -9971,6 +10296,7 @@ class ProductData extends DataClass implements Insertable<ProductData> {
     taxRate: taxRate ?? this.taxRate,
     description: description.present ? description.value : this.description,
   );
+
   ProductData copyWithCompanion(ProductCompanion data) {
     return ProductData(
       id: data.id.present ? data.id.value : this.id,
@@ -10019,6 +10345,7 @@ class ProductData extends DataClass implements Insertable<ProductData> {
     taxRate,
     description,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -10044,6 +10371,7 @@ class ProductCompanion extends UpdateCompanion<ProductData> {
   final Value<double> estimatedInputPrice;
   final Value<double> taxRate;
   final Value<String?> description;
+
   const ProductCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -10055,6 +10383,7 @@ class ProductCompanion extends UpdateCompanion<ProductData> {
     this.taxRate = const Value.absent(),
     this.description = const Value.absent(),
   });
+
   ProductCompanion.insert({
     this.id = const Value.absent(),
     required String name,
@@ -10071,6 +10400,7 @@ class ProductCompanion extends UpdateCompanion<ProductData> {
        categoryId = Value(categoryId),
        estimatedInputPrice = Value(estimatedInputPrice),
        taxRate = Value(taxRate);
+
   static Insertable<ProductData> custom({
     Expression<int>? id,
     Expression<String>? name,
@@ -10177,7 +10507,9 @@ class $SalesOrderTable extends SalesOrder
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $SalesOrderTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -10264,6 +10596,7 @@ class $SalesOrderTable extends SalesOrder
       'REFERENCES customer (id)',
     ),
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -10274,11 +10607,14 @@ class $SalesOrderTable extends SalesOrder
     sellerId,
     customerId,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'sales_order';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<SalesOrderData> instance, {
@@ -10345,6 +10681,7 @@ class $SalesOrderTable extends SalesOrder
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   SalesOrderData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -10394,6 +10731,7 @@ class SalesOrderData extends DataClass implements Insertable<SalesOrderData> {
   final String status;
   final int sellerId;
   final int customerId;
+
   const SalesOrderData({
     required this.id,
     required this.orderDateTime,
@@ -10403,6 +10741,7 @@ class SalesOrderData extends DataClass implements Insertable<SalesOrderData> {
     required this.sellerId,
     required this.customerId,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -10443,6 +10782,7 @@ class SalesOrderData extends DataClass implements Insertable<SalesOrderData> {
       customerId: serializer.fromJson<int>(json['customerId']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -10474,6 +10814,7 @@ class SalesOrderData extends DataClass implements Insertable<SalesOrderData> {
     sellerId: sellerId ?? this.sellerId,
     customerId: customerId ?? this.customerId,
   );
+
   SalesOrderData copyWithCompanion(SalesOrderCompanion data) {
     return SalesOrderData(
       id: data.id.present ? data.id.value : this.id,
@@ -10514,6 +10855,7 @@ class SalesOrderData extends DataClass implements Insertable<SalesOrderData> {
     sellerId,
     customerId,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -10535,6 +10877,7 @@ class SalesOrderCompanion extends UpdateCompanion<SalesOrderData> {
   final Value<String> status;
   final Value<int> sellerId;
   final Value<int> customerId;
+
   const SalesOrderCompanion({
     this.id = const Value.absent(),
     this.orderDateTime = const Value.absent(),
@@ -10544,6 +10887,7 @@ class SalesOrderCompanion extends UpdateCompanion<SalesOrderData> {
     this.sellerId = const Value.absent(),
     this.customerId = const Value.absent(),
   });
+
   SalesOrderCompanion.insert({
     this.id = const Value.absent(),
     required DateTime orderDateTime,
@@ -10558,6 +10902,7 @@ class SalesOrderCompanion extends UpdateCompanion<SalesOrderData> {
        status = Value(status),
        sellerId = Value(sellerId),
        customerId = Value(customerId);
+
   static Insertable<SalesOrderData> custom({
     Expression<int>? id,
     Expression<DateTime>? orderDateTime,
@@ -10645,7 +10990,9 @@ class $SalesOrderLineTable extends SalesOrderLine
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $SalesOrderLineTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -10716,6 +11063,7 @@ class $SalesOrderLineTable extends SalesOrderLine
     type: DriftSqlType.double,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -10725,11 +11073,14 @@ class $SalesOrderLineTable extends SalesOrderLine
     amount,
     taxAmount,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'sales_order_line';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<SalesOrderLineData> instance, {
@@ -10788,6 +11139,7 @@ class $SalesOrderLineTable extends SalesOrderLine
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   SalesOrderLineData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -10833,6 +11185,7 @@ class SalesOrderLineData extends DataClass
   final double units;
   final double amount;
   final double taxAmount;
+
   const SalesOrderLineData({
     required this.id,
     required this.salesOrderId,
@@ -10841,6 +11194,7 @@ class SalesOrderLineData extends DataClass
     required this.amount,
     required this.taxAmount,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -10878,6 +11232,7 @@ class SalesOrderLineData extends DataClass
       taxAmount: serializer.fromJson<double>(json['taxAmount']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -10906,6 +11261,7 @@ class SalesOrderLineData extends DataClass
     amount: amount ?? this.amount,
     taxAmount: taxAmount ?? this.taxAmount,
   );
+
   SalesOrderLineData copyWithCompanion(SalesOrderLineCompanion data) {
     return SalesOrderLineData(
       id: data.id.present ? data.id.value : this.id,
@@ -10935,6 +11291,7 @@ class SalesOrderLineData extends DataClass
   @override
   int get hashCode =>
       Object.hash(id, salesOrderId, productId, units, amount, taxAmount);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -10954,6 +11311,7 @@ class SalesOrderLineCompanion extends UpdateCompanion<SalesOrderLineData> {
   final Value<double> units;
   final Value<double> amount;
   final Value<double> taxAmount;
+
   const SalesOrderLineCompanion({
     this.id = const Value.absent(),
     this.salesOrderId = const Value.absent(),
@@ -10962,6 +11320,7 @@ class SalesOrderLineCompanion extends UpdateCompanion<SalesOrderLineData> {
     this.amount = const Value.absent(),
     this.taxAmount = const Value.absent(),
   });
+
   SalesOrderLineCompanion.insert({
     this.id = const Value.absent(),
     required int salesOrderId,
@@ -10974,6 +11333,7 @@ class SalesOrderLineCompanion extends UpdateCompanion<SalesOrderLineData> {
        units = Value(units),
        amount = Value(amount),
        taxAmount = Value(taxAmount);
+
   static Insertable<SalesOrderLineData> custom({
     Expression<int>? id,
     Expression<int>? salesOrderId,
@@ -11052,7 +11412,9 @@ class $SongTable extends Song with TableInfo<$SongTable, SongData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $SongTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -11192,6 +11554,7 @@ class $SongTable extends Song with TableInfo<$SongTable, SongData> {
       'REFERENCES album (id)',
     ),
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -11205,11 +11568,14 @@ class $SongTable extends Song with TableInfo<$SongTable, SongData> {
     youtubeVideoInfo,
     albumId,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'song';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<SongData> instance, {
@@ -11296,6 +11662,7 @@ class $SongTable extends Song with TableInfo<$SongTable, SongData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   SongData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -11360,6 +11727,7 @@ class SongData extends DataClass implements Insertable<SongData> {
   final String? youtubeCode;
   final String? youtubeVideoInfo;
   final int albumId;
+
   const SongData({
     required this.id,
     required this.name,
@@ -11372,6 +11740,7 @@ class SongData extends DataClass implements Insertable<SongData> {
     this.youtubeVideoInfo,
     required this.albumId,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -11439,6 +11808,7 @@ class SongData extends DataClass implements Insertable<SongData> {
       albumId: serializer.fromJson<int>(json['albumId']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -11481,6 +11851,7 @@ class SongData extends DataClass implements Insertable<SongData> {
         : this.youtubeVideoInfo,
     albumId: albumId ?? this.albumId,
   );
+
   SongData copyWithCompanion(SongCompanion data) {
     return SongData(
       id: data.id.present ? data.id.value : this.id,
@@ -11532,6 +11903,7 @@ class SongData extends DataClass implements Insertable<SongData> {
     youtubeVideoInfo,
     albumId,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -11559,6 +11931,7 @@ class SongCompanion extends UpdateCompanion<SongData> {
   final Value<String?> youtubeCode;
   final Value<String?> youtubeVideoInfo;
   final Value<int> albumId;
+
   const SongCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -11571,6 +11944,7 @@ class SongCompanion extends UpdateCompanion<SongData> {
     this.youtubeVideoInfo = const Value.absent(),
     this.albumId = const Value.absent(),
   });
+
   SongCompanion.insert({
     this.id = const Value.absent(),
     required String name,
@@ -11586,6 +11960,7 @@ class SongCompanion extends UpdateCompanion<SongData> {
        locked = Value(locked),
        published = Value(published),
        albumId = Value(albumId);
+
   static Insertable<SongData> custom({
     Expression<int>? id,
     Expression<String>? name,
@@ -11697,7 +12072,9 @@ class $SupplierTypeTable extends SupplierType
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $SupplierTypeTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -11738,13 +12115,17 @@ class $SupplierTypeTable extends SupplierType
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, code, name];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'supplier_type';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<SupplierTypeData> instance, {
@@ -11776,6 +12157,7 @@ class $SupplierTypeTable extends SupplierType
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   SupplierTypeData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -11806,11 +12188,13 @@ class SupplierTypeData extends DataClass
   final int id;
   final String code;
   final String name;
+
   const SupplierTypeData({
     required this.id,
     required this.code,
     required this.name,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -11839,6 +12223,7 @@ class SupplierTypeData extends DataClass
       name: serializer.fromJson<String>(json['name']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -11855,6 +12240,7 @@ class SupplierTypeData extends DataClass
         code: code ?? this.code,
         name: name ?? this.name,
       );
+
   SupplierTypeData copyWithCompanion(SupplierTypeCompanion data) {
     return SupplierTypeData(
       id: data.id.present ? data.id.value : this.id,
@@ -11875,6 +12261,7 @@ class SupplierTypeData extends DataClass
 
   @override
   int get hashCode => Object.hash(id, code, name);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -11888,17 +12275,20 @@ class SupplierTypeCompanion extends UpdateCompanion<SupplierTypeData> {
   final Value<int> id;
   final Value<String> code;
   final Value<String> name;
+
   const SupplierTypeCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
     this.name = const Value.absent(),
   });
+
   SupplierTypeCompanion.insert({
     this.id = const Value.absent(),
     required String code,
     required String name,
   }) : code = Value(code),
        name = Value(name);
+
   static Insertable<SupplierTypeData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -11954,7 +12344,9 @@ class $SupplierTable extends Supplier
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $SupplierTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -12079,6 +12471,7 @@ class $SupplierTable extends Supplier
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -12091,11 +12484,14 @@ class $SupplierTable extends Supplier
     supplierTypeId,
     imagePath,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'supplier';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<SupplierData> instance, {
@@ -12173,6 +12569,7 @@ class $SupplierTable extends Supplier
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   SupplierData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -12232,6 +12629,7 @@ class SupplierData extends DataClass implements Insertable<SupplierData> {
   final String? description;
   final int supplierTypeId;
   final String? imagePath;
+
   const SupplierData({
     required this.id,
     required this.name,
@@ -12243,6 +12641,7 @@ class SupplierData extends DataClass implements Insertable<SupplierData> {
     required this.supplierTypeId,
     this.imagePath,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -12305,6 +12704,7 @@ class SupplierData extends DataClass implements Insertable<SupplierData> {
       imagePath: serializer.fromJson<String?>(json['imagePath']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -12342,6 +12742,7 @@ class SupplierData extends DataClass implements Insertable<SupplierData> {
     supplierTypeId: supplierTypeId ?? this.supplierTypeId,
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
   );
+
   SupplierData copyWithCompanion(SupplierCompanion data) {
     return SupplierData(
       id: data.id.present ? data.id.value : this.id,
@@ -12388,6 +12789,7 @@ class SupplierData extends DataClass implements Insertable<SupplierData> {
     supplierTypeId,
     imagePath,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -12413,6 +12815,7 @@ class SupplierCompanion extends UpdateCompanion<SupplierData> {
   final Value<String?> description;
   final Value<int> supplierTypeId;
   final Value<String?> imagePath;
+
   const SupplierCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -12424,6 +12827,7 @@ class SupplierCompanion extends UpdateCompanion<SupplierData> {
     this.supplierTypeId = const Value.absent(),
     this.imagePath = const Value.absent(),
   });
+
   SupplierCompanion.insert({
     this.id = const Value.absent(),
     required String name,
@@ -12438,6 +12842,7 @@ class SupplierCompanion extends UpdateCompanion<SupplierData> {
        active = Value(active),
        email = Value(email),
        supplierTypeId = Value(supplierTypeId);
+
   static Insertable<SupplierData> custom({
     Expression<int>? id,
     Expression<String>? name,
@@ -12541,7 +12946,9 @@ class $SystemLogTable extends SystemLog
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $SystemLogTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -12597,13 +13004,17 @@ class $SystemLogTable extends SystemLog
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, createDateTime, severity, content];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'system_log';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<SystemLogData> instance, {
@@ -12646,6 +13057,7 @@ class $SystemLogTable extends SystemLog
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   SystemLogData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -12680,12 +13092,14 @@ class SystemLogData extends DataClass implements Insertable<SystemLogData> {
   final DateTime createDateTime;
   final String severity;
   final String content;
+
   const SystemLogData({
     required this.id,
     required this.createDateTime,
     required this.severity,
     required this.content,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -12717,6 +13131,7 @@ class SystemLogData extends DataClass implements Insertable<SystemLogData> {
       content: serializer.fromJson<String>(json['content']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -12739,6 +13154,7 @@ class SystemLogData extends DataClass implements Insertable<SystemLogData> {
     severity: severity ?? this.severity,
     content: content ?? this.content,
   );
+
   SystemLogData copyWithCompanion(SystemLogCompanion data) {
     return SystemLogData(
       id: data.id.present ? data.id.value : this.id,
@@ -12763,6 +13179,7 @@ class SystemLogData extends DataClass implements Insertable<SystemLogData> {
 
   @override
   int get hashCode => Object.hash(id, createDateTime, severity, content);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -12778,12 +13195,14 @@ class SystemLogCompanion extends UpdateCompanion<SystemLogData> {
   final Value<DateTime> createDateTime;
   final Value<String> severity;
   final Value<String> content;
+
   const SystemLogCompanion({
     this.id = const Value.absent(),
     this.createDateTime = const Value.absent(),
     this.severity = const Value.absent(),
     this.content = const Value.absent(),
   });
+
   SystemLogCompanion.insert({
     this.id = const Value.absent(),
     required DateTime createDateTime,
@@ -12792,6 +13211,7 @@ class SystemLogCompanion extends UpdateCompanion<SystemLogData> {
   }) : createDateTime = Value(createDateTime),
        severity = Value(severity),
        content = Value(content);
+
   static Insertable<SystemLogData> custom({
     Expression<int>? id,
     Expression<DateTime>? createDateTime,
@@ -12855,7 +13275,9 @@ class $TeacherPositionTable extends TeacherPosition
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $TeacherPositionTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -12883,13 +13305,17 @@ class $TeacherPositionTable extends TeacherPosition
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, name];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'teacher_position';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<TeacherPositionData> instance, {
@@ -12915,6 +13341,7 @@ class $TeacherPositionTable extends TeacherPosition
 
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
+
   @override
   TeacherPositionData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -12940,7 +13367,9 @@ class TeacherPositionData extends DataClass
     implements Insertable<TeacherPositionData> {
   final String id;
   final String name;
+
   const TeacherPositionData({required this.id, required this.name});
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -12963,6 +13392,7 @@ class TeacherPositionData extends DataClass
       name: serializer.fromJson<String>(json['name']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -12974,6 +13404,7 @@ class TeacherPositionData extends DataClass
 
   TeacherPositionData copyWith({String? id, String? name}) =>
       TeacherPositionData(id: id ?? this.id, name: name ?? this.name);
+
   TeacherPositionData copyWithCompanion(TeacherPositionCompanion data) {
     return TeacherPositionData(
       id: data.id.present ? data.id.value : this.id,
@@ -12992,6 +13423,7 @@ class TeacherPositionData extends DataClass
 
   @override
   int get hashCode => Object.hash(id, name);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -13004,17 +13436,20 @@ class TeacherPositionCompanion extends UpdateCompanion<TeacherPositionData> {
   final Value<String> id;
   final Value<String> name;
   final Value<int> rowid;
+
   const TeacherPositionCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.rowid = const Value.absent(),
   });
+
   TeacherPositionCompanion.insert({
     required String id,
     required String name,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name);
+
   static Insertable<TeacherPositionData> custom({
     Expression<String>? id,
     Expression<String>? name,
@@ -13070,7 +13505,9 @@ class $UniversityTable extends University
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $UniversityTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -13193,6 +13630,7 @@ class $UniversityTable extends University
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -13205,11 +13643,14 @@ class $UniversityTable extends University
     description,
     note,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'university';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<UniversityData> instance, {
@@ -13289,6 +13730,7 @@ class $UniversityTable extends University
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   UniversityData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -13348,6 +13790,7 @@ class UniversityData extends DataClass implements Insertable<UniversityData> {
   final String? imagePath;
   final String? description;
   final String? note;
+
   const UniversityData({
     required this.id,
     required this.code,
@@ -13359,6 +13802,7 @@ class UniversityData extends DataClass implements Insertable<UniversityData> {
     this.description,
     this.note,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -13415,6 +13859,7 @@ class UniversityData extends DataClass implements Insertable<UniversityData> {
       note: serializer.fromJson<String?>(json['note']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -13452,6 +13897,7 @@ class UniversityData extends DataClass implements Insertable<UniversityData> {
     description: description.present ? description.value : this.description,
     note: note.present ? note.value : this.note,
   );
+
   UniversityData copyWithCompanion(UniversityCompanion data) {
     return UniversityData(
       id: data.id.present ? data.id.value : this.id,
@@ -13498,6 +13944,7 @@ class UniversityData extends DataClass implements Insertable<UniversityData> {
     description,
     note,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -13523,6 +13970,7 @@ class UniversityCompanion extends UpdateCompanion<UniversityData> {
   final Value<String?> imagePath;
   final Value<String?> description;
   final Value<String?> note;
+
   const UniversityCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -13534,6 +13982,7 @@ class UniversityCompanion extends UpdateCompanion<UniversityData> {
     this.description = const Value.absent(),
     this.note = const Value.absent(),
   });
+
   UniversityCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -13549,6 +13998,7 @@ class UniversityCompanion extends UpdateCompanion<UniversityData> {
        nameInEnglish = Value(nameInEnglish),
        active = Value(active),
        locked = Value(locked);
+
   static Insertable<UniversityData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -13651,7 +14101,9 @@ class $TeacherTable extends Teacher with TableInfo<$TeacherTable, TeacherData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $TeacherTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -13891,6 +14343,7 @@ class $TeacherTable extends Teacher with TableInfo<$TeacherTable, TeacherData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -13911,11 +14364,14 @@ class $TeacherTable extends Teacher with TableInfo<$TeacherTable, TeacherData> {
     note,
     imagePath,
   ];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'teacher';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<TeacherData> instance, {
@@ -14058,6 +14514,7 @@ class $TeacherTable extends Teacher with TableInfo<$TeacherTable, TeacherData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   TeacherData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -14157,6 +14614,7 @@ class TeacherData extends DataClass implements Insertable<TeacherData> {
   final String? description;
   final String? note;
   final String? imagePath;
+
   const TeacherData({
     required this.id,
     required this.fullName,
@@ -14176,6 +14634,7 @@ class TeacherData extends DataClass implements Insertable<TeacherData> {
     this.note,
     this.imagePath,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -14276,6 +14735,7 @@ class TeacherData extends DataClass implements Insertable<TeacherData> {
       imagePath: serializer.fromJson<String?>(json['imagePath']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -14339,6 +14799,7 @@ class TeacherData extends DataClass implements Insertable<TeacherData> {
     note: note.present ? note.value : this.note,
     imagePath: imagePath.present ? imagePath.value : this.imagePath,
   );
+
   TeacherData copyWithCompanion(TeacherCompanion data) {
     return TeacherData(
       id: data.id.present ? data.id.value : this.id,
@@ -14415,6 +14876,7 @@ class TeacherData extends DataClass implements Insertable<TeacherData> {
     note,
     imagePath,
   );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -14456,6 +14918,7 @@ class TeacherCompanion extends UpdateCompanion<TeacherData> {
   final Value<String?> description;
   final Value<String?> note;
   final Value<String?> imagePath;
+
   const TeacherCompanion({
     this.id = const Value.absent(),
     this.fullName = const Value.absent(),
@@ -14475,6 +14938,7 @@ class TeacherCompanion extends UpdateCompanion<TeacherData> {
     this.note = const Value.absent(),
     this.imagePath = const Value.absent(),
   });
+
   TeacherCompanion.insert({
     this.id = const Value.absent(),
     required String fullName,
@@ -14501,6 +14965,7 @@ class TeacherCompanion extends UpdateCompanion<TeacherData> {
        active = Value(active),
        universityId = Value(universityId),
        email = Value(email);
+
   static Insertable<TeacherData> custom({
     Expression<int>? id,
     Expression<String>? fullName,
@@ -14667,7 +15132,9 @@ class $ProjectTable extends Project with TableInfo<$ProjectTable, ProjectData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $ProjectTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -14736,13 +15203,17 @@ class $ProjectTable extends Project with TableInfo<$ProjectTable, ProjectData> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, code, name, description, note];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'project';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<ProjectData> instance, {
@@ -14789,6 +15260,7 @@ class $ProjectTable extends Project with TableInfo<$ProjectTable, ProjectData> {
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   ProjectData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -14828,6 +15300,7 @@ class ProjectData extends DataClass implements Insertable<ProjectData> {
   final String name;
   final String? description;
   final String? note;
+
   const ProjectData({
     required this.id,
     required this.code,
@@ -14835,6 +15308,7 @@ class ProjectData extends DataClass implements Insertable<ProjectData> {
     this.description,
     this.note,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -14875,6 +15349,7 @@ class ProjectData extends DataClass implements Insertable<ProjectData> {
       note: serializer.fromJson<String?>(json['note']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -14900,6 +15375,7 @@ class ProjectData extends DataClass implements Insertable<ProjectData> {
     description: description.present ? description.value : this.description,
     note: note.present ? note.value : this.note,
   );
+
   ProjectData copyWithCompanion(ProjectCompanion data) {
     return ProjectData(
       id: data.id.present ? data.id.value : this.id,
@@ -14926,6 +15402,7 @@ class ProjectData extends DataClass implements Insertable<ProjectData> {
 
   @override
   int get hashCode => Object.hash(id, code, name, description, note);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -14943,6 +15420,7 @@ class ProjectCompanion extends UpdateCompanion<ProjectData> {
   final Value<String> name;
   final Value<String?> description;
   final Value<String?> note;
+
   const ProjectCompanion({
     this.id = const Value.absent(),
     this.code = const Value.absent(),
@@ -14950,6 +15428,7 @@ class ProjectCompanion extends UpdateCompanion<ProjectData> {
     this.description = const Value.absent(),
     this.note = const Value.absent(),
   });
+
   ProjectCompanion.insert({
     this.id = const Value.absent(),
     required String code,
@@ -14958,6 +15437,7 @@ class ProjectCompanion extends UpdateCompanion<ProjectData> {
     this.note = const Value.absent(),
   }) : code = Value(code),
        name = Value(name);
+
   static Insertable<ProjectData> custom({
     Expression<int>? id,
     Expression<String>? code,
@@ -15029,7 +15509,9 @@ class $ContributorTable extends Contributor
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
+
   $ContributorTable(this.attachedDatabase, [this._alias]);
+
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -15071,13 +15553,17 @@ class $ContributorTable extends Contributor
       'REFERENCES app_user (id)',
     ),
   );
+
   @override
   List<GeneratedColumn> get $columns => [id, projectId, appUserId];
+
   @override
   String get aliasedName => _alias ?? actualTableName;
+
   @override
   String get actualTableName => $name;
   static const String $name = 'contributor';
+
   @override
   VerificationContext validateIntegrity(
     Insertable<ContributorData> instance, {
@@ -15109,6 +15595,7 @@ class $ContributorTable extends Contributor
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
+
   @override
   ContributorData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -15138,11 +15625,13 @@ class ContributorData extends DataClass implements Insertable<ContributorData> {
   final int id;
   final int projectId;
   final int appUserId;
+
   const ContributorData({
     required this.id,
     required this.projectId,
     required this.appUserId,
   });
+
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -15171,6 +15660,7 @@ class ContributorData extends DataClass implements Insertable<ContributorData> {
       appUserId: serializer.fromJson<int>(json['appUserId']),
     );
   }
+
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
@@ -15187,6 +15677,7 @@ class ContributorData extends DataClass implements Insertable<ContributorData> {
         projectId: projectId ?? this.projectId,
         appUserId: appUserId ?? this.appUserId,
       );
+
   ContributorData copyWithCompanion(ContributorCompanion data) {
     return ContributorData(
       id: data.id.present ? data.id.value : this.id,
@@ -15207,6 +15698,7 @@ class ContributorData extends DataClass implements Insertable<ContributorData> {
 
   @override
   int get hashCode => Object.hash(id, projectId, appUserId);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -15220,17 +15712,20 @@ class ContributorCompanion extends UpdateCompanion<ContributorData> {
   final Value<int> id;
   final Value<int> projectId;
   final Value<int> appUserId;
+
   const ContributorCompanion({
     this.id = const Value.absent(),
     this.projectId = const Value.absent(),
     this.appUserId = const Value.absent(),
   });
+
   ContributorCompanion.insert({
     this.id = const Value.absent(),
     required int projectId,
     required int appUserId,
   }) : projectId = Value(projectId),
        appUserId = Value(appUserId);
+
   static Insertable<ContributorData> custom({
     Expression<int>? id,
     Expression<int>? projectId,
@@ -15283,6 +15778,7 @@ class ContributorCompanion extends UpdateCompanion<ContributorData> {
 
 abstract class _$SharedDatabase extends GeneratedDatabase {
   _$SharedDatabase(QueryExecutor e) : super(e);
+
   $SharedDatabaseManager get managers => $SharedDatabaseManager(this);
   late final $AlbumTable album = $AlbumTable(this);
   late final $EmployeePositionTable employeePosition = $EmployeePositionTable(
@@ -15382,9 +15878,11 @@ abstract class _$SharedDatabase extends GeneratedDatabase {
   late final ContributorDAO contributorDAO = ContributorDAO(
     this as SharedDatabase,
   );
+
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     album,
@@ -15462,7 +15960,7 @@ final class $$AlbumTableReferences
     _$SharedDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.song,
-    aliasName: $_aliasNameGenerator(db.album.id, db.song.albumId),
+    aliasName: 'album__id__song__album_id',
   );
 
   $$SongTableProcessedTableManager get songRefs {
@@ -15487,6 +15985,7 @@ class $$AlbumTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -15582,6 +16081,7 @@ class $$AlbumTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -15652,6 +16152,7 @@ class $$AlbumTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -15880,10 +16381,7 @@ final class $$EmployeePositionTableReferences
   static MultiTypedResultKey<$EmployeeTable, List<EmployeeData>>
   _employeeRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.employee,
-    aliasName: $_aliasNameGenerator(
-      db.employeePosition.id,
-      db.employee.employeePositionId,
-    ),
+    aliasName: 'employee_position__id__employee__employee_position_id',
   );
 
   $$EmployeeTableProcessedTableManager get employeeRefs {
@@ -15904,10 +16402,8 @@ final class $$EmployeePositionTableReferences
   _employmentHistoryRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.employmentHistory,
-        aliasName: $_aliasNameGenerator(
-          db.employeePosition.id,
-          db.employmentHistory.employeePositionId,
-        ),
+        aliasName:
+            'employee_position__id__employment_history__employee_position_id',
       );
 
   $$EmploymentHistoryTableProcessedTableManager get employmentHistoryRefs {
@@ -15937,6 +16433,7 @@ class $$EmployeePositionTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -16012,6 +16509,7 @@ class $$EmployeePositionTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -16037,6 +16535,7 @@ class $$EmployeePositionTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -16252,9 +16751,7 @@ final class $$CompanyTableReferences
   $$CompanyTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $CompanyTable _companyIdParentTable(_$SharedDatabase db) =>
-      db.company.createAlias(
-        $_aliasNameGenerator(db.company.companyIdParent, db.company.id),
-      );
+      db.company.createAlias('company__company_id_parent__company__id');
 
   $$CompanyTableProcessedTableManager? get companyIdParent {
     final $_column = $_itemColumn<int>('company_id_parent');
@@ -16273,7 +16770,7 @@ final class $$CompanyTableReferences
   static MultiTypedResultKey<$DepartmentTable, List<DepartmentData>>
   _departmentRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.department,
-    aliasName: $_aliasNameGenerator(db.company.id, db.department.companyId),
+    aliasName: 'company__id__department__company_id',
   );
 
   $$DepartmentTableProcessedTableManager get departmentRefs {
@@ -16295,10 +16792,7 @@ final class $$CompanyTableReferences
   _employmentHistoryRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.employmentHistory,
-        aliasName: $_aliasNameGenerator(
-          db.company.id,
-          db.employmentHistory.companyId,
-        ),
+        aliasName: 'company__id__employment_history__company_id',
       );
 
   $$EmploymentHistoryTableProcessedTableManager get employmentHistoryRefs {
@@ -16325,6 +16819,7 @@ class $$CompanyTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -16433,6 +16928,7 @@ class $$CompanyTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -16491,6 +16987,7 @@ class $$CompanyTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -16793,9 +17290,7 @@ final class $$DepartmentTableReferences
   $$DepartmentTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $CompanyTable _companyIdTable(_$SharedDatabase db) =>
-      db.company.createAlias(
-        $_aliasNameGenerator(db.department.companyId, db.company.id),
-      );
+      db.company.createAlias('department__company_id__company__id');
 
   $$CompanyTableProcessedTableManager get companyId {
     final $_column = $_itemColumn<int>('company_id')!;
@@ -16814,7 +17309,7 @@ final class $$DepartmentTableReferences
   static MultiTypedResultKey<$EmployeeTable, List<EmployeeData>>
   _employeeRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.employee,
-    aliasName: $_aliasNameGenerator(db.department.id, db.employee.departmentId),
+    aliasName: 'department__id__employee__department_id',
   );
 
   $$EmployeeTableProcessedTableManager get employeeRefs {
@@ -16836,10 +17331,7 @@ final class $$DepartmentTableReferences
   _employmentHistoryRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.employmentHistory,
-        aliasName: $_aliasNameGenerator(
-          db.department.id,
-          db.employmentHistory.departmentId,
-        ),
+        aliasName: 'department__id__employment_history__department_id',
       );
 
   $$EmploymentHistoryTableProcessedTableManager get employmentHistoryRefs {
@@ -16866,6 +17358,7 @@ class $$DepartmentTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -16979,6 +17472,7 @@ class $$DepartmentTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -17042,6 +17536,7 @@ class $$DepartmentTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -17359,10 +17854,7 @@ final class $$EmployeeTableReferences
 
   static $EmployeePositionTable _employeePositionIdTable(_$SharedDatabase db) =>
       db.employeePosition.createAlias(
-        $_aliasNameGenerator(
-          db.employee.employeePositionId,
-          db.employeePosition.id,
-        ),
+        'employee__employee_position_id__employee_position__id',
       );
 
   $$EmployeePositionTableProcessedTableManager get employeePositionId {
@@ -17380,9 +17872,7 @@ final class $$EmployeeTableReferences
   }
 
   static $DepartmentTable _departmentIdTable(_$SharedDatabase db) =>
-      db.department.createAlias(
-        $_aliasNameGenerator(db.employee.departmentId, db.department.id),
-      );
+      db.department.createAlias('employee__department_id__department__id');
 
   $$DepartmentTableProcessedTableManager get departmentId {
     final $_column = $_itemColumn<int>('department_id')!;
@@ -17401,7 +17891,7 @@ final class $$EmployeeTableReferences
   static MultiTypedResultKey<$AppUserTable, List<AppUserData>>
   _appUserRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.appUser,
-    aliasName: $_aliasNameGenerator(db.employee.id, db.appUser.employeeId),
+    aliasName: 'employee__id__app_user__employee_id',
   );
 
   $$AppUserTableProcessedTableManager get appUserRefs {
@@ -17423,10 +17913,7 @@ final class $$EmployeeTableReferences
   _employmentHistoryRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.employmentHistory,
-        aliasName: $_aliasNameGenerator(
-          db.employee.id,
-          db.employmentHistory.employeeId,
-        ),
+        aliasName: 'employee__id__employment_history__employee_id',
       );
 
   $$EmploymentHistoryTableProcessedTableManager get employmentHistoryRefs {
@@ -17446,7 +17933,7 @@ final class $$EmployeeTableReferences
   static MultiTypedResultKey<$SalesOrderTable, List<SalesOrderData>>
   _salesOrderRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.salesOrder,
-    aliasName: $_aliasNameGenerator(db.employee.id, db.salesOrder.sellerId),
+    aliasName: 'employee__id__sales_order__seller_id',
   );
 
   $$SalesOrderTableProcessedTableManager get salesOrderRefs {
@@ -17471,6 +17958,7 @@ class $$EmployeeTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -17642,6 +18130,7 @@ class $$EmployeeTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -17738,6 +18227,7 @@ class $$EmployeeTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -18161,8 +18651,8 @@ final class $$AppUserTableReferences
     extends BaseReferences<_$SharedDatabase, $AppUserTable, AppUserData> {
   $$AppUserTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $EmployeeTable _employeeIdTable(_$SharedDatabase db) => db.employee
-      .createAlias($_aliasNameGenerator(db.appUser.employeeId, db.employee.id));
+  static $EmployeeTable _employeeIdTable(_$SharedDatabase db) =>
+      db.employee.createAlias('app_user__employee_id__employee__id');
 
   $$EmployeeTableProcessedTableManager? get employeeId {
     final $_column = $_itemColumn<int>('employee_id');
@@ -18181,7 +18671,7 @@ final class $$AppUserTableReferences
   static MultiTypedResultKey<$ContributorTable, List<ContributorData>>
   _contributorRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.contributor,
-    aliasName: $_aliasNameGenerator(db.appUser.id, db.contributor.appUserId),
+    aliasName: 'app_user__id__contributor__app_user_id',
   );
 
   $$ContributorTableProcessedTableManager get contributorRefs {
@@ -18206,6 +18696,7 @@ class $$AppUserTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -18319,6 +18810,7 @@ class $$AppUserTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -18407,6 +18899,7 @@ class $$AppUserTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -18704,7 +19197,7 @@ final class $$BookTableReferences
     _$SharedDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.lesson,
-    aliasName: $_aliasNameGenerator(db.book.id, db.lesson.bookId),
+    aliasName: 'book__id__lesson__book_id',
   );
 
   $$LessonTableProcessedTableManager get lessonRefs {
@@ -18728,6 +19221,7 @@ class $$BookTableFilterComposer extends Composer<_$SharedDatabase, $BookTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -18808,6 +19302,7 @@ class $$BookTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -18863,6 +19358,7 @@ class $$BookTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -19059,7 +19555,7 @@ final class $$CategoryTableReferences
   static MultiTypedResultKey<$ProductTable, List<ProductData>>
   _productRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.product,
-    aliasName: $_aliasNameGenerator(db.category.id, db.product.categoryId),
+    aliasName: 'category__id__product__category_id',
   );
 
   $$ProductTableProcessedTableManager get productRefs {
@@ -19084,6 +19580,7 @@ class $$CategoryTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -19144,6 +19641,7 @@ class $$CategoryTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -19179,6 +19677,7 @@ class $$CategoryTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -19367,10 +19866,7 @@ final class $$CountryTableReferences
   _footballPlayerRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.footballPlayer,
-        aliasName: $_aliasNameGenerator(
-          db.country.id,
-          db.footballPlayer.countryId,
-        ),
+        aliasName: 'country__id__football_player__country_id',
       );
 
   $$FootballPlayerTableProcessedTableManager get footballPlayerRefs {
@@ -19388,7 +19884,7 @@ final class $$CountryTableReferences
   static MultiTypedResultKey<$TeacherTable, List<TeacherData>>
   _teacherRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.teacher,
-    aliasName: $_aliasNameGenerator(db.country.id, db.teacher.countryId),
+    aliasName: 'country__id__teacher__country_id',
   );
 
   $$TeacherTableProcessedTableManager get teacherRefs {
@@ -19413,6 +19909,7 @@ class $$CountryTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -19528,6 +20025,7 @@ class $$CountryTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -19593,6 +20091,7 @@ class $$CountryTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -19871,7 +20370,7 @@ final class $$CouponTypeTableReferences
     _$SharedDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.coupon,
-    aliasName: $_aliasNameGenerator(db.couponType.id, db.coupon.type),
+    aliasName: 'coupon_type__id__coupon__type',
   );
 
   $$CouponTableProcessedTableManager get couponRefs {
@@ -19896,6 +20395,7 @@ class $$CouponTypeTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -19941,6 +20441,7 @@ class $$CouponTypeTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -19961,6 +20462,7 @@ class $$CouponTypeTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -20107,8 +20609,8 @@ final class $$CouponTableReferences
     extends BaseReferences<_$SharedDatabase, $CouponTable, CouponData> {
   $$CouponTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $CouponTypeTable _typeTable(_$SharedDatabase db) => db.couponType
-      .createAlias($_aliasNameGenerator(db.coupon.type, db.couponType.id));
+  static $CouponTypeTable _typeTable(_$SharedDatabase db) =>
+      db.couponType.createAlias('coupon__type__coupon_type__id');
 
   $$CouponTypeTableProcessedTableManager get type {
     final $_column = $_itemColumn<String>('type')!;
@@ -20134,6 +20636,7 @@ class $$CouponTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -20192,6 +20695,7 @@ class $$CouponTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -20250,6 +20754,7 @@ class $$CouponTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -20440,6 +20945,7 @@ class $$CurrencyTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -20470,6 +20976,7 @@ class $$CurrencyTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -20500,6 +21007,7 @@ class $$CurrencyTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -20627,7 +21135,7 @@ final class $$CustomerTableReferences
   static MultiTypedResultKey<$SalesOrderTable, List<SalesOrderData>>
   _salesOrderRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.salesOrder,
-    aliasName: $_aliasNameGenerator(db.customer.id, db.salesOrder.customerId),
+    aliasName: 'customer__id__sales_order__customer_id',
   );
 
   $$SalesOrderTableProcessedTableManager get salesOrderRefs {
@@ -20652,6 +21160,7 @@ class $$CustomerTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -20727,6 +21236,7 @@ class $$CustomerTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -20777,6 +21287,7 @@ class $$CustomerTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -20983,9 +21494,7 @@ final class $$EmploymentHistoryTableReferences
   );
 
   static $EmployeeTable _employeeIdTable(_$SharedDatabase db) =>
-      db.employee.createAlias(
-        $_aliasNameGenerator(db.employmentHistory.employeeId, db.employee.id),
-      );
+      db.employee.createAlias('employment_history__employee_id__employee__id');
 
   $$EmployeeTableProcessedTableManager get employeeId {
     final $_column = $_itemColumn<int>('employee_id')!;
@@ -21003,10 +21512,7 @@ final class $$EmploymentHistoryTableReferences
 
   static $EmployeePositionTable _employeePositionIdTable(_$SharedDatabase db) =>
       db.employeePosition.createAlias(
-        $_aliasNameGenerator(
-          db.employmentHistory.employeePositionId,
-          db.employeePosition.id,
-        ),
+        'employment_history__employee_position_id__employee_position__id',
       );
 
   $$EmployeePositionTableProcessedTableManager get employeePositionId {
@@ -21023,13 +21529,9 @@ final class $$EmploymentHistoryTableReferences
     );
   }
 
-  static $DepartmentTable _departmentIdTable(_$SharedDatabase db) =>
-      db.department.createAlias(
-        $_aliasNameGenerator(
-          db.employmentHistory.departmentId,
-          db.department.id,
-        ),
-      );
+  static $DepartmentTable _departmentIdTable(_$SharedDatabase db) => db
+      .department
+      .createAlias('employment_history__department_id__department__id');
 
   $$DepartmentTableProcessedTableManager get departmentId {
     final $_column = $_itemColumn<int>('department_id')!;
@@ -21046,9 +21548,7 @@ final class $$EmploymentHistoryTableReferences
   }
 
   static $CompanyTable _companyIdTable(_$SharedDatabase db) =>
-      db.company.createAlias(
-        $_aliasNameGenerator(db.employmentHistory.companyId, db.company.id),
-      );
+      db.company.createAlias('employment_history__company_id__company__id');
 
   $$CompanyTableProcessedTableManager get companyId {
     final $_column = $_itemColumn<int>('company_id')!;
@@ -21074,6 +21574,7 @@ class $$EmploymentHistoryTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -21191,6 +21692,7 @@ class $$EmploymentHistoryTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -21308,6 +21810,7 @@ class $$EmploymentHistoryTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -21640,9 +22143,7 @@ final class $$FootballPlayerTableReferences
   );
 
   static $CountryTable _countryIdTable(_$SharedDatabase db) =>
-      db.country.createAlias(
-        $_aliasNameGenerator(db.footballPlayer.countryId, db.country.id),
-      );
+      db.country.createAlias('football_player__country_id__country__id');
 
   $$CountryTableProcessedTableManager get countryId {
     final $_column = $_itemColumn<String>('country_id')!;
@@ -21668,6 +22169,7 @@ class $$FootballPlayerTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -21726,6 +22228,7 @@ class $$FootballPlayerTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -21784,6 +22287,7 @@ class $$FootballPlayerTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -21973,7 +22477,7 @@ final class $$GenderTableReferences
   static MultiTypedResultKey<$TeacherTable, List<TeacherData>>
   _teacherRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.teacher,
-    aliasName: $_aliasNameGenerator(db.gender.id, db.teacher.genderId),
+    aliasName: 'gender__id__teacher__gender_id',
   );
 
   $$TeacherTableProcessedTableManager get teacherRefs {
@@ -21998,6 +22502,7 @@ class $$GenderTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -22043,6 +22548,7 @@ class $$GenderTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -22063,6 +22569,7 @@ class $$GenderTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -22209,6 +22716,7 @@ class $$LanguageTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -22239,6 +22747,7 @@ class $$LanguageTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -22269,6 +22778,7 @@ class $$LanguageTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -22400,7 +22910,7 @@ final class $$LessonTableReferences
   $$LessonTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $BookTable _bookIdTable(_$SharedDatabase db) =>
-      db.book.createAlias($_aliasNameGenerator(db.lesson.bookId, db.book.id));
+      db.book.createAlias('lesson__book_id__book__id');
 
   $$BookTableProcessedTableManager get bookId {
     final $_column = $_itemColumn<int>('book_id')!;
@@ -22426,6 +22936,7 @@ class $$LessonTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -22509,6 +23020,7 @@ class $$LessonTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -22592,6 +23104,7 @@ class $$LessonTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -22820,6 +23333,7 @@ class $$NoteTableFilterComposer extends Composer<_$SharedDatabase, $NoteTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -22855,6 +23369,7 @@ class $$NoteTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -22890,6 +23405,7 @@ class $$NoteTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -23012,6 +23528,7 @@ class $$NotificationMessageTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -23052,6 +23569,7 @@ class $$NotificationMessageTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -23092,6 +23610,7 @@ class $$NotificationMessageTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -23239,6 +23758,7 @@ class $$PaymentGatewayTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -23264,6 +23784,7 @@ class $$PaymentGatewayTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -23289,6 +23810,7 @@ class $$PaymentGatewayTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -23416,8 +23938,8 @@ final class $$ProductTableReferences
     extends BaseReferences<_$SharedDatabase, $ProductTable, ProductData> {
   $$ProductTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $CategoryTable _categoryIdTable(_$SharedDatabase db) => db.category
-      .createAlias($_aliasNameGenerator(db.product.categoryId, db.category.id));
+  static $CategoryTable _categoryIdTable(_$SharedDatabase db) =>
+      db.category.createAlias('product__category_id__category__id');
 
   $$CategoryTableProcessedTableManager get categoryId {
     final $_column = $_itemColumn<int>('category_id')!;
@@ -23437,10 +23959,7 @@ final class $$ProductTableReferences
   _salesOrderLineRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.salesOrderLine,
-        aliasName: $_aliasNameGenerator(
-          db.product.id,
-          db.salesOrderLine.productId,
-        ),
+        aliasName: 'product__id__sales_order_line__product_id',
       );
 
   $$SalesOrderLineTableProcessedTableManager get salesOrderLineRefs {
@@ -23465,6 +23984,7 @@ class $$ProductTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -23563,6 +24083,7 @@ class $$ProductTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -23636,6 +24157,7 @@ class $$ProductTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -23901,9 +24423,7 @@ final class $$SalesOrderTableReferences
   $$SalesOrderTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $EmployeeTable _sellerIdTable(_$SharedDatabase db) =>
-      db.employee.createAlias(
-        $_aliasNameGenerator(db.salesOrder.sellerId, db.employee.id),
-      );
+      db.employee.createAlias('sales_order__seller_id__employee__id');
 
   $$EmployeeTableProcessedTableManager get sellerId {
     final $_column = $_itemColumn<int>('seller_id')!;
@@ -23920,9 +24440,7 @@ final class $$SalesOrderTableReferences
   }
 
   static $CustomerTable _customerIdTable(_$SharedDatabase db) =>
-      db.customer.createAlias(
-        $_aliasNameGenerator(db.salesOrder.customerId, db.customer.id),
-      );
+      db.customer.createAlias('sales_order__customer_id__customer__id');
 
   $$CustomerTableProcessedTableManager get customerId {
     final $_column = $_itemColumn<int>('customer_id')!;
@@ -23942,10 +24460,7 @@ final class $$SalesOrderTableReferences
   _salesOrderLineRefsTable(_$SharedDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.salesOrderLine,
-        aliasName: $_aliasNameGenerator(
-          db.salesOrder.id,
-          db.salesOrderLine.salesOrderId,
-        ),
+        aliasName: 'sales_order__id__sales_order_line__sales_order_id',
       );
 
   $$SalesOrderLineTableProcessedTableManager get salesOrderLineRefs {
@@ -23970,6 +24485,7 @@ class $$SalesOrderTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -24076,6 +24592,7 @@ class $$SalesOrderTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -24157,6 +24674,7 @@ class $$SalesOrderTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -24459,10 +24977,9 @@ final class $$SalesOrderLineTableReferences
     super.$_typedResult,
   );
 
-  static $SalesOrderTable _salesOrderIdTable(_$SharedDatabase db) =>
-      db.salesOrder.createAlias(
-        $_aliasNameGenerator(db.salesOrderLine.salesOrderId, db.salesOrder.id),
-      );
+  static $SalesOrderTable _salesOrderIdTable(_$SharedDatabase db) => db
+      .salesOrder
+      .createAlias('sales_order_line__sales_order_id__sales_order__id');
 
   $$SalesOrderTableProcessedTableManager get salesOrderId {
     final $_column = $_itemColumn<int>('sales_order_id')!;
@@ -24479,9 +24996,7 @@ final class $$SalesOrderLineTableReferences
   }
 
   static $ProductTable _productIdTable(_$SharedDatabase db) =>
-      db.product.createAlias(
-        $_aliasNameGenerator(db.salesOrderLine.productId, db.product.id),
-      );
+      db.product.createAlias('sales_order_line__product_id__product__id');
 
   $$ProductTableProcessedTableManager get productId {
     final $_column = $_itemColumn<int>('product_id')!;
@@ -24507,6 +25022,7 @@ class $$SalesOrderLineTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -24583,6 +25099,7 @@ class $$SalesOrderLineTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -24659,6 +25176,7 @@ class $$SalesOrderLineTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -24892,7 +25410,7 @@ final class $$SongTableReferences
   $$SongTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $AlbumTable _albumIdTable(_$SharedDatabase db) =>
-      db.album.createAlias($_aliasNameGenerator(db.song.albumId, db.album.id));
+      db.album.createAlias('song__album_id__album__id');
 
   $$AlbumTableProcessedTableManager get albumId {
     final $_column = $_itemColumn<int>('album_id')!;
@@ -24917,6 +25435,7 @@ class $$SongTableFilterComposer extends Composer<_$SharedDatabase, $SongTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -24995,6 +25514,7 @@ class $$SongTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -25073,6 +25593,7 @@ class $$SongTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -25290,10 +25811,7 @@ final class $$SupplierTypeTableReferences
   static MultiTypedResultKey<$SupplierTable, List<SupplierData>>
   _supplierRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.supplier,
-    aliasName: $_aliasNameGenerator(
-      db.supplierType.id,
-      db.supplier.supplierTypeId,
-    ),
+    aliasName: 'supplier_type__id__supplier__supplier_type_id',
   );
 
   $$SupplierTableProcessedTableManager get supplierRefs {
@@ -25318,6 +25836,7 @@ class $$SupplierTypeTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -25368,6 +25887,7 @@ class $$SupplierTypeTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -25393,6 +25913,7 @@ class $$SupplierTypeTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -25554,10 +26075,9 @@ final class $$SupplierTableReferences
     extends BaseReferences<_$SharedDatabase, $SupplierTable, SupplierData> {
   $$SupplierTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $SupplierTypeTable _supplierTypeIdTable(_$SharedDatabase db) =>
-      db.supplierType.createAlias(
-        $_aliasNameGenerator(db.supplier.supplierTypeId, db.supplierType.id),
-      );
+  static $SupplierTypeTable _supplierTypeIdTable(_$SharedDatabase db) => db
+      .supplierType
+      .createAlias('supplier__supplier_type_id__supplier_type__id');
 
   $$SupplierTypeTableProcessedTableManager get supplierTypeId {
     final $_column = $_itemColumn<int>('supplier_type_id')!;
@@ -25583,6 +26103,7 @@ class $$SupplierTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -25656,6 +26177,7 @@ class $$SupplierTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -25729,6 +26251,7 @@ class $$SupplierTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -25940,6 +26463,7 @@ class $$SystemLogTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -25970,6 +26494,7 @@ class $$SystemLogTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -26000,6 +26525,7 @@ class $$SystemLogTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -26122,10 +26648,7 @@ final class $$TeacherPositionTableReferences
   static MultiTypedResultKey<$TeacherTable, List<TeacherData>>
   _teacherRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.teacher,
-    aliasName: $_aliasNameGenerator(
-      db.teacherPosition.id,
-      db.teacher.teacherPositionId,
-    ),
+    aliasName: 'teacher_position__id__teacher__teacher_position_id',
   );
 
   $$TeacherTableProcessedTableManager get teacherRefs {
@@ -26149,6 +26672,7 @@ class $$TeacherPositionTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -26194,6 +26718,7 @@ class $$TeacherPositionTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -26214,6 +26739,7 @@ class $$TeacherPositionTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -26380,7 +26906,7 @@ final class $$UniversityTableReferences
   static MultiTypedResultKey<$TeacherTable, List<TeacherData>>
   _teacherRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.teacher,
-    aliasName: $_aliasNameGenerator(db.university.id, db.teacher.universityId),
+    aliasName: 'university__id__teacher__university_id',
   );
 
   $$TeacherTableProcessedTableManager get teacherRefs {
@@ -26405,6 +26931,7 @@ class $$UniversityTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -26485,6 +27012,7 @@ class $$UniversityTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -26540,6 +27068,7 @@ class $$UniversityTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -26770,8 +27299,8 @@ final class $$TeacherTableReferences
     extends BaseReferences<_$SharedDatabase, $TeacherTable, TeacherData> {
   $$TeacherTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $GenderTable _genderIdTable(_$SharedDatabase db) => db.gender
-      .createAlias($_aliasNameGenerator(db.teacher.genderId, db.gender.id));
+  static $GenderTable _genderIdTable(_$SharedDatabase db) =>
+      db.gender.createAlias('teacher__gender_id__gender__id');
 
   $$GenderTableProcessedTableManager get genderId {
     final $_column = $_itemColumn<String>('gender_id')!;
@@ -26789,10 +27318,7 @@ final class $$TeacherTableReferences
 
   static $TeacherPositionTable _teacherPositionIdTable(_$SharedDatabase db) =>
       db.teacherPosition.createAlias(
-        $_aliasNameGenerator(
-          db.teacher.teacherPositionId,
-          db.teacherPosition.id,
-        ),
+        'teacher__teacher_position_id__teacher_position__id',
       );
 
   $$TeacherPositionTableProcessedTableManager get teacherPositionId {
@@ -26810,9 +27336,7 @@ final class $$TeacherTableReferences
   }
 
   static $UniversityTable _universityIdTable(_$SharedDatabase db) =>
-      db.university.createAlias(
-        $_aliasNameGenerator(db.teacher.universityId, db.university.id),
-      );
+      db.university.createAlias('teacher__university_id__university__id');
 
   $$UniversityTableProcessedTableManager get universityId {
     final $_column = $_itemColumn<int>('university_id')!;
@@ -26828,8 +27352,8 @@ final class $$TeacherTableReferences
     );
   }
 
-  static $CountryTable _countryIdTable(_$SharedDatabase db) => db.country
-      .createAlias($_aliasNameGenerator(db.teacher.countryId, db.country.id));
+  static $CountryTable _countryIdTable(_$SharedDatabase db) =>
+      db.country.createAlias('teacher__country_id__country__id');
 
   $$CountryTableProcessedTableManager? get countryId {
     final $_column = $_itemColumn<String>('country_id');
@@ -26855,6 +27379,7 @@ class $$TeacherTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -27022,6 +27547,7 @@ class $$TeacherTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -27189,6 +27715,7 @@ class $$TeacherTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -27575,7 +28102,7 @@ final class $$ProjectTableReferences
   static MultiTypedResultKey<$ContributorTable, List<ContributorData>>
   _contributorRefsTable(_$SharedDatabase db) => MultiTypedResultKey.fromTable(
     db.contributor,
-    aliasName: $_aliasNameGenerator(db.project.id, db.contributor.projectId),
+    aliasName: 'project__id__contributor__project_id',
   );
 
   $$ContributorTableProcessedTableManager get contributorRefs {
@@ -27600,6 +28127,7 @@ class $$ProjectTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -27660,6 +28188,7 @@ class $$ProjectTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -27695,6 +28224,7 @@ class $$ProjectTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -27866,9 +28396,7 @@ final class $$ContributorTableReferences
   $$ContributorTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ProjectTable _projectIdTable(_$SharedDatabase db) =>
-      db.project.createAlias(
-        $_aliasNameGenerator(db.contributor.projectId, db.project.id),
-      );
+      db.project.createAlias('contributor__project_id__project__id');
 
   $$ProjectTableProcessedTableManager get projectId {
     final $_column = $_itemColumn<int>('project_id')!;
@@ -27885,9 +28413,7 @@ final class $$ContributorTableReferences
   }
 
   static $AppUserTable _appUserIdTable(_$SharedDatabase db) =>
-      db.appUser.createAlias(
-        $_aliasNameGenerator(db.contributor.appUserId, db.appUser.id),
-      );
+      db.appUser.createAlias('contributor__app_user_id__app_user__id');
 
   $$AppUserTableProcessedTableManager get appUserId {
     final $_column = $_itemColumn<int>('app_user_id')!;
@@ -27913,6 +28439,7 @@ class $$ContributorTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -27974,6 +28501,7 @@ class $$ContributorTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -28035,6 +28563,7 @@ class $$ContributorTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -28214,68 +28743,102 @@ typedef $$ContributorTableProcessedTableManager =
 
 class $SharedDatabaseManager {
   final _$SharedDatabase _db;
+
   $SharedDatabaseManager(this._db);
+
   $$AlbumTableTableManager get album =>
       $$AlbumTableTableManager(_db, _db.album);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(_db, _db.employeePosition);
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db, _db.employee);
+
   $$AppUserTableTableManager get appUser =>
       $$AppUserTableTableManager(_db, _db.appUser);
+
   $$BookTableTableManager get book => $$BookTableTableManager(_db, _db.book);
+
   $$CategoryTableTableManager get category =>
       $$CategoryTableTableManager(_db, _db.category);
+
   $$CountryTableTableManager get country =>
       $$CountryTableTableManager(_db, _db.country);
+
   $$CouponTypeTableTableManager get couponType =>
       $$CouponTypeTableTableManager(_db, _db.couponType);
+
   $$CouponTableTableManager get coupon =>
       $$CouponTableTableManager(_db, _db.coupon);
+
   $$CurrencyTableTableManager get currency =>
       $$CurrencyTableTableManager(_db, _db.currency);
+
   $$CustomerTableTableManager get customer =>
       $$CustomerTableTableManager(_db, _db.customer);
+
   $$EmploymentHistoryTableTableManager get employmentHistory =>
       $$EmploymentHistoryTableTableManager(_db, _db.employmentHistory);
+
   $$FootballPlayerTableTableManager get footballPlayer =>
       $$FootballPlayerTableTableManager(_db, _db.footballPlayer);
+
   $$GenderTableTableManager get gender =>
       $$GenderTableTableManager(_db, _db.gender);
+
   $$LanguageTableTableManager get language =>
       $$LanguageTableTableManager(_db, _db.language);
+
   $$LessonTableTableManager get lesson =>
       $$LessonTableTableManager(_db, _db.lesson);
+
   $$NoteTableTableManager get note => $$NoteTableTableManager(_db, _db.note);
+
   $$NotificationMessageTableTableManager get notificationMessage =>
       $$NotificationMessageTableTableManager(_db, _db.notificationMessage);
+
   $$PaymentGatewayTableTableManager get paymentGateway =>
       $$PaymentGatewayTableTableManager(_db, _db.paymentGateway);
+
   $$ProductTableTableManager get product =>
       $$ProductTableTableManager(_db, _db.product);
+
   $$SalesOrderTableTableManager get salesOrder =>
       $$SalesOrderTableTableManager(_db, _db.salesOrder);
+
   $$SalesOrderLineTableTableManager get salesOrderLine =>
       $$SalesOrderLineTableTableManager(_db, _db.salesOrderLine);
+
   $$SongTableTableManager get song => $$SongTableTableManager(_db, _db.song);
+
   $$SupplierTypeTableTableManager get supplierType =>
       $$SupplierTypeTableTableManager(_db, _db.supplierType);
+
   $$SupplierTableTableManager get supplier =>
       $$SupplierTableTableManager(_db, _db.supplier);
+
   $$SystemLogTableTableManager get systemLog =>
       $$SystemLogTableTableManager(_db, _db.systemLog);
+
   $$TeacherPositionTableTableManager get teacherPosition =>
       $$TeacherPositionTableTableManager(_db, _db.teacherPosition);
+
   $$UniversityTableTableManager get university =>
       $$UniversityTableTableManager(_db, _db.university);
+
   $$TeacherTableTableManager get teacher =>
       $$TeacherTableTableManager(_db, _db.teacher);
+
   $$ProjectTableTableManager get project =>
       $$ProjectTableTableManager(_db, _db.project);
+
   $$ContributorTableTableManager get contributor =>
       $$ContributorTableTableManager(_db, _db.contributor);
 }
@@ -28283,39 +28846,58 @@ class $SharedDatabaseManager {
 mixin _$BestSellingDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   $CustomerTable get customer => attachedDatabase.customer;
+
   $SalesOrderTable get salesOrder => attachedDatabase.salesOrder;
+
   $CategoryTable get category => attachedDatabase.category;
+
   $ProductTable get product => attachedDatabase.product;
+
   $SalesOrderLineTable get salesOrderLine => attachedDatabase.salesOrderLine;
+
   BestSellingDAOManager get managers => BestSellingDAOManager(this);
 }
 
 class BestSellingDAOManager {
   final _$BestSellingDAOMixin _db;
+
   BestSellingDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
+
   $$CustomerTableTableManager get customer =>
       $$CustomerTableTableManager(_db.attachedDatabase, _db.customer);
+
   $$SalesOrderTableTableManager get salesOrder =>
       $$SalesOrderTableTableManager(_db.attachedDatabase, _db.salesOrder);
+
   $$CategoryTableTableManager get category =>
       $$CategoryTableTableManager(_db.attachedDatabase, _db.category);
+
   $$ProductTableTableManager get product =>
       $$ProductTableTableManager(_db.attachedDatabase, _db.product);
+
   $$SalesOrderLineTableTableManager get salesOrderLine =>
       $$SalesOrderLineTableTableManager(
         _db.attachedDatabase,
@@ -28325,63 +28907,80 @@ class BestSellingDAOManager {
 
 mixin _$SupplierDAOMixin on DatabaseAccessor<SharedDatabase> {
   $SupplierTypeTable get supplierType => attachedDatabase.supplierType;
+
   $SupplierTable get supplier => attachedDatabase.supplier;
+
   SupplierDAOManager get managers => SupplierDAOManager(this);
 }
 
 class SupplierDAOManager {
   final _$SupplierDAOMixin _db;
+
   SupplierDAOManager(this._db);
+
   $$SupplierTypeTableTableManager get supplierType =>
       $$SupplierTypeTableTableManager(_db.attachedDatabase, _db.supplierType);
+
   $$SupplierTableTableManager get supplier =>
       $$SupplierTableTableManager(_db.attachedDatabase, _db.supplier);
 }
 
 mixin _$SupplierTypeDAOMixin on DatabaseAccessor<SharedDatabase> {
   $SupplierTypeTable get supplierType => attachedDatabase.supplierType;
+
   SupplierTypeDAOManager get managers => SupplierTypeDAOManager(this);
 }
 
 class SupplierTypeDAOManager {
   final _$SupplierTypeDAOMixin _db;
+
   SupplierTypeDAOManager(this._db);
+
   $$SupplierTypeTableTableManager get supplierType =>
       $$SupplierTypeTableTableManager(_db.attachedDatabase, _db.supplierType);
 }
 
 mixin _$AlbumDAOMixin on DatabaseAccessor<SharedDatabase> {
   $AlbumTable get album => attachedDatabase.album;
+
   AlbumDAOManager get managers => AlbumDAOManager(this);
 }
 
 class AlbumDAOManager {
   final _$AlbumDAOMixin _db;
+
   AlbumDAOManager(this._db);
+
   $$AlbumTableTableManager get album =>
       $$AlbumTableTableManager(_db.attachedDatabase, _db.album);
 }
 
 mixin _$BookDAOMixin on DatabaseAccessor<SharedDatabase> {
   $BookTable get book => attachedDatabase.book;
+
   BookDAOManager get managers => BookDAOManager(this);
 }
 
 class BookDAOManager {
   final _$BookDAOMixin _db;
+
   BookDAOManager(this._db);
+
   $$BookTableTableManager get book =>
       $$BookTableTableManager(_db.attachedDatabase, _db.book);
 }
 
 mixin _$CategoryDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CategoryTable get category => attachedDatabase.category;
+
   CategoryDAOManager get managers => CategoryDAOManager(this);
 }
 
 class CategoryDAOManager {
   final _$CategoryDAOMixin _db;
+
   CategoryDAOManager(this._db);
+
   $$CategoryTableTableManager get category =>
       $$CategoryTableTableManager(_db.attachedDatabase, _db.category);
 }
@@ -28389,117 +28988,153 @@ class CategoryDAOManager {
 mixin _$AppUserDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   $AppUserTable get appUser => attachedDatabase.appUser;
+
   AppUserDAOManager get managers => AppUserDAOManager(this);
 }
 
 class AppUserDAOManager {
   final _$AppUserDAOMixin _db;
+
   AppUserDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
+
   $$AppUserTableTableManager get appUser =>
       $$AppUserTableTableManager(_db.attachedDatabase, _db.appUser);
 }
 
 mixin _$CompanyDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CompanyTable get company => attachedDatabase.company;
+
   CompanyDAOManager get managers => CompanyDAOManager(this);
 }
 
 class CompanyDAOManager {
   final _$CompanyDAOMixin _db;
+
   CompanyDAOManager(this._db);
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
 }
 
 mixin _$CountryDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CountryTable get country => attachedDatabase.country;
+
   CountryDAOManager get managers => CountryDAOManager(this);
 }
 
 class CountryDAOManager {
   final _$CountryDAOMixin _db;
+
   CountryDAOManager(this._db);
+
   $$CountryTableTableManager get country =>
       $$CountryTableTableManager(_db.attachedDatabase, _db.country);
 }
 
 mixin _$CouponDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CouponTypeTable get couponType => attachedDatabase.couponType;
+
   $CouponTable get coupon => attachedDatabase.coupon;
+
   CouponDAOManager get managers => CouponDAOManager(this);
 }
 
 class CouponDAOManager {
   final _$CouponDAOMixin _db;
+
   CouponDAOManager(this._db);
+
   $$CouponTypeTableTableManager get couponType =>
       $$CouponTypeTableTableManager(_db.attachedDatabase, _db.couponType);
+
   $$CouponTableTableManager get coupon =>
       $$CouponTableTableManager(_db.attachedDatabase, _db.coupon);
 }
 
 mixin _$CouponTypeDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CouponTypeTable get couponType => attachedDatabase.couponType;
+
   CouponTypeDAOManager get managers => CouponTypeDAOManager(this);
 }
 
 class CouponTypeDAOManager {
   final _$CouponTypeDAOMixin _db;
+
   CouponTypeDAOManager(this._db);
+
   $$CouponTypeTableTableManager get couponType =>
       $$CouponTypeTableTableManager(_db.attachedDatabase, _db.couponType);
 }
 
 mixin _$CurrencyDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CurrencyTable get currency => attachedDatabase.currency;
+
   CurrencyDAOManager get managers => CurrencyDAOManager(this);
 }
 
 class CurrencyDAOManager {
   final _$CurrencyDAOMixin _db;
+
   CurrencyDAOManager(this._db);
+
   $$CurrencyTableTableManager get currency =>
       $$CurrencyTableTableManager(_db.attachedDatabase, _db.currency);
 }
 
 mixin _$CustomerDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CustomerTable get customer => attachedDatabase.customer;
+
   CustomerDAOManager get managers => CustomerDAOManager(this);
 }
 
 class CustomerDAOManager {
   final _$CustomerDAOMixin _db;
+
   CustomerDAOManager(this._db);
+
   $$CustomerTableTableManager get customer =>
       $$CustomerTableTableManager(_db.attachedDatabase, _db.customer);
 }
 
 mixin _$DepartmentDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   DepartmentDAOManager get managers => DepartmentDAOManager(this);
 }
 
 class DepartmentDAOManager {
   final _$DepartmentDAOMixin _db;
+
   DepartmentDAOManager(this._db);
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
 }
@@ -28507,24 +29142,33 @@ class DepartmentDAOManager {
 mixin _$EmployeeDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   EmployeeDAOManager get managers => EmployeeDAOManager(this);
 }
 
 class EmployeeDAOManager {
   final _$EmployeeDAOMixin _db;
+
   EmployeeDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
 }
@@ -28532,12 +29176,15 @@ class EmployeeDAOManager {
 mixin _$EmployeePositionDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   EmployeePositionDAOManager get managers => EmployeePositionDAOManager(this);
 }
 
 class EmployeePositionDAOManager {
   final _$EmployeePositionDAOMixin _db;
+
   EmployeePositionDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
@@ -28548,28 +29195,39 @@ class EmployeePositionDAOManager {
 mixin _$EmploymentHistoryDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   $EmploymentHistoryTable get employmentHistory =>
       attachedDatabase.employmentHistory;
+
   EmploymentHistoryDAOManager get managers => EmploymentHistoryDAOManager(this);
 }
 
 class EmploymentHistoryDAOManager {
   final _$EmploymentHistoryDAOMixin _db;
+
   EmploymentHistoryDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
+
   $$EmploymentHistoryTableTableManager get employmentHistory =>
       $$EmploymentHistoryTableTableManager(
         _db.attachedDatabase,
@@ -28579,15 +29237,20 @@ class EmploymentHistoryDAOManager {
 
 mixin _$FootballPlayerDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CountryTable get country => attachedDatabase.country;
+
   $FootballPlayerTable get footballPlayer => attachedDatabase.footballPlayer;
+
   FootballPlayerDAOManager get managers => FootballPlayerDAOManager(this);
 }
 
 class FootballPlayerDAOManager {
   final _$FootballPlayerDAOMixin _db;
+
   FootballPlayerDAOManager(this._db);
+
   $$CountryTableTableManager get country =>
       $$CountryTableTableManager(_db.attachedDatabase, _db.country);
+
   $$FootballPlayerTableTableManager get footballPlayer =>
       $$FootballPlayerTableTableManager(
         _db.attachedDatabase,
@@ -28597,63 +29260,80 @@ class FootballPlayerDAOManager {
 
 mixin _$GenderDAOMixin on DatabaseAccessor<SharedDatabase> {
   $GenderTable get gender => attachedDatabase.gender;
+
   GenderDAOManager get managers => GenderDAOManager(this);
 }
 
 class GenderDAOManager {
   final _$GenderDAOMixin _db;
+
   GenderDAOManager(this._db);
+
   $$GenderTableTableManager get gender =>
       $$GenderTableTableManager(_db.attachedDatabase, _db.gender);
 }
 
 mixin _$LanguageDAOMixin on DatabaseAccessor<SharedDatabase> {
   $LanguageTable get language => attachedDatabase.language;
+
   LanguageDAOManager get managers => LanguageDAOManager(this);
 }
 
 class LanguageDAOManager {
   final _$LanguageDAOMixin _db;
+
   LanguageDAOManager(this._db);
+
   $$LanguageTableTableManager get language =>
       $$LanguageTableTableManager(_db.attachedDatabase, _db.language);
 }
 
 mixin _$LessonDAOMixin on DatabaseAccessor<SharedDatabase> {
   $BookTable get book => attachedDatabase.book;
+
   $LessonTable get lesson => attachedDatabase.lesson;
+
   LessonDAOManager get managers => LessonDAOManager(this);
 }
 
 class LessonDAOManager {
   final _$LessonDAOMixin _db;
+
   LessonDAOManager(this._db);
+
   $$BookTableTableManager get book =>
       $$BookTableTableManager(_db.attachedDatabase, _db.book);
+
   $$LessonTableTableManager get lesson =>
       $$LessonTableTableManager(_db.attachedDatabase, _db.lesson);
 }
 
 mixin _$NoteDAOMixin on DatabaseAccessor<SharedDatabase> {
   $NoteTable get note => attachedDatabase.note;
+
   NoteDAOManager get managers => NoteDAOManager(this);
 }
 
 class NoteDAOManager {
   final _$NoteDAOMixin _db;
+
   NoteDAOManager(this._db);
+
   $$NoteTableTableManager get note =>
       $$NoteTableTableManager(_db.attachedDatabase, _db.note);
 }
 
 mixin _$PaymentGatewayDAOMixin on DatabaseAccessor<SharedDatabase> {
   $PaymentGatewayTable get paymentGateway => attachedDatabase.paymentGateway;
+
   PaymentGatewayDAOManager get managers => PaymentGatewayDAOManager(this);
 }
 
 class PaymentGatewayDAOManager {
   final _$PaymentGatewayDAOMixin _db;
+
   PaymentGatewayDAOManager(this._db);
+
   $$PaymentGatewayTableTableManager get paymentGateway =>
       $$PaymentGatewayTableTableManager(
         _db.attachedDatabase,
@@ -28663,15 +29343,20 @@ class PaymentGatewayDAOManager {
 
 mixin _$ProductDAOMixin on DatabaseAccessor<SharedDatabase> {
   $CategoryTable get category => attachedDatabase.category;
+
   $ProductTable get product => attachedDatabase.product;
+
   ProductDAOManager get managers => ProductDAOManager(this);
 }
 
 class ProductDAOManager {
   final _$ProductDAOMixin _db;
+
   ProductDAOManager(this._db);
+
   $$CategoryTableTableManager get category =>
       $$CategoryTableTableManager(_db.attachedDatabase, _db.category);
+
   $$ProductTableTableManager get product =>
       $$ProductTableTableManager(_db.attachedDatabase, _db.product);
 }
@@ -28679,30 +29364,43 @@ class ProductDAOManager {
 mixin _$SalesOrderDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   $CustomerTable get customer => attachedDatabase.customer;
+
   $SalesOrderTable get salesOrder => attachedDatabase.salesOrder;
+
   SalesOrderDAOManager get managers => SalesOrderDAOManager(this);
 }
 
 class SalesOrderDAOManager {
   final _$SalesOrderDAOMixin _db;
+
   SalesOrderDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
+
   $$CustomerTableTableManager get customer =>
       $$CustomerTableTableManager(_db.attachedDatabase, _db.customer);
+
   $$SalesOrderTableTableManager get salesOrder =>
       $$SalesOrderTableTableManager(_db.attachedDatabase, _db.salesOrder);
 }
@@ -28710,39 +29408,58 @@ class SalesOrderDAOManager {
 mixin _$SalesOrderLineDAOMixin on DatabaseAccessor<SharedDatabase> {
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   $CustomerTable get customer => attachedDatabase.customer;
+
   $SalesOrderTable get salesOrder => attachedDatabase.salesOrder;
+
   $CategoryTable get category => attachedDatabase.category;
+
   $ProductTable get product => attachedDatabase.product;
+
   $SalesOrderLineTable get salesOrderLine => attachedDatabase.salesOrderLine;
+
   SalesOrderLineDAOManager get managers => SalesOrderLineDAOManager(this);
 }
 
 class SalesOrderLineDAOManager {
   final _$SalesOrderLineDAOMixin _db;
+
   SalesOrderLineDAOManager(this._db);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
+
   $$CustomerTableTableManager get customer =>
       $$CustomerTableTableManager(_db.attachedDatabase, _db.customer);
+
   $$SalesOrderTableTableManager get salesOrder =>
       $$SalesOrderTableTableManager(_db.attachedDatabase, _db.salesOrder);
+
   $$CategoryTableTableManager get category =>
       $$CategoryTableTableManager(_db.attachedDatabase, _db.category);
+
   $$ProductTableTableManager get product =>
       $$ProductTableTableManager(_db.attachedDatabase, _db.product);
+
   $$SalesOrderLineTableTableManager get salesOrderLine =>
       $$SalesOrderLineTableTableManager(
         _db.attachedDatabase,
@@ -28752,66 +29469,88 @@ class SalesOrderLineDAOManager {
 
 mixin _$SongDAOMixin on DatabaseAccessor<SharedDatabase> {
   $AlbumTable get album => attachedDatabase.album;
+
   $SongTable get song => attachedDatabase.song;
+
   SongDAOManager get managers => SongDAOManager(this);
 }
 
 class SongDAOManager {
   final _$SongDAOMixin _db;
+
   SongDAOManager(this._db);
+
   $$AlbumTableTableManager get album =>
       $$AlbumTableTableManager(_db.attachedDatabase, _db.album);
+
   $$SongTableTableManager get song =>
       $$SongTableTableManager(_db.attachedDatabase, _db.song);
 }
 
 mixin _$SystemLogDAOMixin on DatabaseAccessor<SharedDatabase> {
   $SystemLogTable get systemLog => attachedDatabase.systemLog;
+
   SystemLogDAOManager get managers => SystemLogDAOManager(this);
 }
 
 class SystemLogDAOManager {
   final _$SystemLogDAOMixin _db;
+
   SystemLogDAOManager(this._db);
+
   $$SystemLogTableTableManager get systemLog =>
       $$SystemLogTableTableManager(_db.attachedDatabase, _db.systemLog);
 }
 
 mixin _$TeacherDAOMixin on DatabaseAccessor<SharedDatabase> {
   $GenderTable get gender => attachedDatabase.gender;
+
   $TeacherPositionTable get teacherPosition => attachedDatabase.teacherPosition;
+
   $UniversityTable get university => attachedDatabase.university;
+
   $CountryTable get country => attachedDatabase.country;
+
   $TeacherTable get teacher => attachedDatabase.teacher;
+
   TeacherDAOManager get managers => TeacherDAOManager(this);
 }
 
 class TeacherDAOManager {
   final _$TeacherDAOMixin _db;
+
   TeacherDAOManager(this._db);
+
   $$GenderTableTableManager get gender =>
       $$GenderTableTableManager(_db.attachedDatabase, _db.gender);
+
   $$TeacherPositionTableTableManager get teacherPosition =>
       $$TeacherPositionTableTableManager(
         _db.attachedDatabase,
         _db.teacherPosition,
       );
+
   $$UniversityTableTableManager get university =>
       $$UniversityTableTableManager(_db.attachedDatabase, _db.university);
+
   $$CountryTableTableManager get country =>
       $$CountryTableTableManager(_db.attachedDatabase, _db.country);
+
   $$TeacherTableTableManager get teacher =>
       $$TeacherTableTableManager(_db.attachedDatabase, _db.teacher);
 }
 
 mixin _$TeacherPositionDAOMixin on DatabaseAccessor<SharedDatabase> {
   $TeacherPositionTable get teacherPosition => attachedDatabase.teacherPosition;
+
   TeacherPositionDAOManager get managers => TeacherPositionDAOManager(this);
 }
 
 class TeacherPositionDAOManager {
   final _$TeacherPositionDAOMixin _db;
+
   TeacherPositionDAOManager(this._db);
+
   $$TeacherPositionTableTableManager get teacherPosition =>
       $$TeacherPositionTableTableManager(
         _db.attachedDatabase,
@@ -28821,58 +29560,79 @@ class TeacherPositionDAOManager {
 
 mixin _$UniversityDAOMixin on DatabaseAccessor<SharedDatabase> {
   $UniversityTable get university => attachedDatabase.university;
+
   UniversityDAOManager get managers => UniversityDAOManager(this);
 }
 
 class UniversityDAOManager {
   final _$UniversityDAOMixin _db;
+
   UniversityDAOManager(this._db);
+
   $$UniversityTableTableManager get university =>
       $$UniversityTableTableManager(_db.attachedDatabase, _db.university);
 }
 
 mixin _$ProjectDAOMixin on DatabaseAccessor<SharedDatabase> {
   $ProjectTable get project => attachedDatabase.project;
+
   ProjectDAOManager get managers => ProjectDAOManager(this);
 }
 
 class ProjectDAOManager {
   final _$ProjectDAOMixin _db;
+
   ProjectDAOManager(this._db);
+
   $$ProjectTableTableManager get project =>
       $$ProjectTableTableManager(_db.attachedDatabase, _db.project);
 }
 
 mixin _$ContributorDAOMixin on DatabaseAccessor<SharedDatabase> {
   $ProjectTable get project => attachedDatabase.project;
+
   $EmployeePositionTable get employeePosition =>
       attachedDatabase.employeePosition;
+
   $CompanyTable get company => attachedDatabase.company;
+
   $DepartmentTable get department => attachedDatabase.department;
+
   $EmployeeTable get employee => attachedDatabase.employee;
+
   $AppUserTable get appUser => attachedDatabase.appUser;
+
   $ContributorTable get contributor => attachedDatabase.contributor;
+
   ContributorDAOManager get managers => ContributorDAOManager(this);
 }
 
 class ContributorDAOManager {
   final _$ContributorDAOMixin _db;
+
   ContributorDAOManager(this._db);
+
   $$ProjectTableTableManager get project =>
       $$ProjectTableTableManager(_db.attachedDatabase, _db.project);
+
   $$EmployeePositionTableTableManager get employeePosition =>
       $$EmployeePositionTableTableManager(
         _db.attachedDatabase,
         _db.employeePosition,
       );
+
   $$CompanyTableTableManager get company =>
       $$CompanyTableTableManager(_db.attachedDatabase, _db.company);
+
   $$DepartmentTableTableManager get department =>
       $$DepartmentTableTableManager(_db.attachedDatabase, _db.department);
+
   $$EmployeeTableTableManager get employee =>
       $$EmployeeTableTableManager(_db.attachedDatabase, _db.employee);
+
   $$AppUserTableTableManager get appUser =>
       $$AppUserTableTableManager(_db.attachedDatabase, _db.appUser);
+
   $$ContributorTableTableManager get contributor =>
       $$ContributorTableTableManager(_db.attachedDatabase, _db.contributor);
 }
@@ -28880,13 +29640,16 @@ class ContributorDAOManager {
 mixin _$NotificationMessageDAOMixin on DatabaseAccessor<SharedDatabase> {
   $NotificationMessageTable get notificationMessage =>
       attachedDatabase.notificationMessage;
+
   NotificationMessageDAOManager get managers =>
       NotificationMessageDAOManager(this);
 }
 
 class NotificationMessageDAOManager {
   final _$NotificationMessageDAOMixin _db;
+
   NotificationMessageDAOManager(this._db);
+
   $$NotificationMessageTableTableManager get notificationMessage =>
       $$NotificationMessageTableTableManager(
         _db.attachedDatabase,

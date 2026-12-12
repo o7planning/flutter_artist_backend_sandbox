@@ -405,8 +405,8 @@ Future<MockResponse> getEmployeeInfoPageByJSON59ab(MockRequest request) async {
   int pageSize =
       int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
 
-  String fieldBasedJSONRaw = queryParameters["fieldBasedJSON"] ?? "{}";
-  Map<String, dynamic> filterMap = jsonDecode(fieldBasedJSONRaw);
+  String normalizedFieldBasedJSONRaw = queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+  Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
 
   final SharedDatabase db = await getSharedDatabase();
 
@@ -456,8 +456,8 @@ Future<MockResponse> getEmployeeInfoPageByJSON59c(MockRequest request) async {
       int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
 
   // 2. Decode the FieldBased JSON from request
-  String fieldBasedJSONRaw = queryParameters["fieldBasedJSON"] ?? "{}";
-  Map<String, dynamic> filterMap = jsonDecode(fieldBasedJSONRaw);
+  String normalizedFieldBasedJSONRaw = queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+  Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
 
   final SharedDatabase db = await getSharedDatabase();
 

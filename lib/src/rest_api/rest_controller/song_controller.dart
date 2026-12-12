@@ -137,8 +137,8 @@ Future<MockResponse> getSongInfoPageByJSON(MockRequest request) async {
         int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
 
     // 1. Decode the dynamic filter JSON
-    String fieldBasedJSONRaw = queryParameters["fieldBasedJSON"] ?? "{}";
-    Map<String, dynamic> filterMap = jsonDecode(fieldBasedJSONRaw);
+    String normalizedFieldBasedJSONRaw = queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+    Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
 
     final SharedDatabase db = await getSharedDatabase();
 

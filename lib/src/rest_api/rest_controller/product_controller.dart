@@ -306,8 +306,8 @@ Future<MockResponse> getProductInfoPageByJSON(MockRequest request) async {
         int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
 
     // 1. Decode JSON from request
-    String fieldBasedJSONRaw = queryParameters["fieldBasedJSON"] ?? "{}";
-    Map<String, dynamic> filterMap = jsonDecode(fieldBasedJSONRaw);
+    String normalizedFieldBasedJSONRaw = queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+    Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
 
     final SharedDatabase db = await getSharedDatabase();
 

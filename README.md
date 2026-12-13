@@ -242,7 +242,7 @@ Below is an overview of the core available API routes, accompanied by real schem
 
 *Advanced features built to evaluate dynamic structural filters over the network.*
 
-* `GET /rest/features/field-based-json/page/employee-info/{demo-code}` ── Evaluates custom structured dynamic logic blocks transmitted via JSON payload filtering.
+* `GET /rest/features/normalized-field-based-json/page/employee-info/{demo-code}` ── Evaluates custom structured dynamic logic blocks transmitted via JSON payload filtering.
 
 #### Example Payload: Dynamic Field-Based JSON Client Object
 

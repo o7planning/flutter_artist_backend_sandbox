@@ -19,7 +19,7 @@ import '_to_json.dart';
 void songRestApiRegister() {
   MockRegistry.register(
     MockRule(
-      path: '/rest/features/field-based-json/page/song-info/56a',
+      path: '/rest/features/normalized-field-based-json/page/song-info/56a',
       method: 'GET',
       handler: (MockRequest request) async {
         try {

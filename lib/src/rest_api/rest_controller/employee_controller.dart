@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/extensions/native.dart';
+import 'package:flutter_artist_backend_sandbox/src/utils/date_utils.dart';
 import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:msw_dio_interceptor/msw_dio_interceptor.dart';
 
@@ -24,7 +25,7 @@ import '_to_json.dart';
 void employeeRestApiRegister() {
   MockRegistry.register(
     MockRule(
-      path: '/rest/features/field-based-json/page/employee-info/59ab',
+      path: '/rest/features/normalized-field-based-json/page/employee-info/59ab',
       method: 'GET',
       handler: (MockRequest request) async {
         try {
@@ -37,11 +38,24 @@ void employeeRestApiRegister() {
   );
   MockRegistry.register(
     MockRule(
-      path: '/rest/features/field-based-json/page/employee-info/59c',
+      path: '/rest/features/normalized-field-based-json/page/employee-info/59c',
       method: 'GET',
       handler: (MockRequest request) async {
         try {
           return await getEmployeeInfoPageByJSON59c(request);
+        } catch (e) {
+          return MockResponseUtils.handleError(e);
+        }
+      },
+    ),
+  );
+  MockRegistry.register(
+    MockRule(
+      path: '/rest/features/normalized-field-based-json/page/employee-info/23b',
+      method: 'GET',
+      handler: (MockRequest request) async {
+        try {
+          return await getEmployeeInfoPageByJSON23b(request);
         } catch (e) {
           return MockResponseUtils.handleError(e);
         }
@@ -227,6 +241,8 @@ Future<MockResponse> getEmployeeInfoPageAdv(MockRequest request) async {
 // "searchText": null,
 // "companyId": null,
 // "departmentId": null
+// "birthdayFrom": "2000-01-23"
+// "birthdayTo": "1990-01-23"
 Future<MockResponse> getEmployeeInfoPage(MockRequest request) async {
   Map<String, dynamic> queryParameters = request.query;
   int currentPage = queryParameters["currentPage"];
@@ -234,11 +250,31 @@ Future<MockResponse> getEmployeeInfoPage(MockRequest request) async {
   String searchText = queryParameters["searchText"] ?? "";
   int? companyId = queryParameters["companyId"];
   int? departmentId = queryParameters["departmentId"];
+  String? birthdayFromStr = queryParameters["birthdayFrom"];
+  String? birthdayToStr = queryParameters["birthdayTo"];
+  DateTime? birthdayFrom = birthdayFromStr == null
+      ? null
+      : stringToDate(birthdayFromStr);
+  DateTime? birthdayTo = birthdayToStr == null
+      ? null
+      : stringToDate(birthdayToStr);
   //
   final SharedDatabase db = await getSharedDatabase();
 
   final select = db.select(db.employee)
-    ..where((e) => e.name.containsCase(searchText));
+    ..where((e) {
+      var predicate = e.name.containsCase(searchText);
+
+      if (birthdayFrom != null) {
+        predicate = predicate & e.birthday.isBiggerOrEqualValue(birthdayFrom);
+      }
+
+      if (birthdayTo != null) {
+        predicate = predicate & e.birthday.isSmallerOrEqualValue(birthdayTo);
+      }
+
+      return predicate;
+    });
 
   final joinedQuery = select.join([
     innerJoin(
@@ -405,7 +441,8 @@ Future<MockResponse> getEmployeeInfoPageByJSON59ab(MockRequest request) async {
   int pageSize =
       int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
 
-  String normalizedFieldBasedJSONRaw = queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+  String normalizedFieldBasedJSONRaw =
+      queryParameters["normalizedFieldBasedJSON"] ?? "{}";
   Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
 
   final SharedDatabase db = await getSharedDatabase();
@@ -456,7 +493,8 @@ Future<MockResponse> getEmployeeInfoPageByJSON59c(MockRequest request) async {
       int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
 
   // 2. Decode the FieldBased JSON from request
-  String normalizedFieldBasedJSONRaw = queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+  String normalizedFieldBasedJSONRaw =
+      queryParameters["normalizedFieldBasedJSON"] ?? "{}";
   Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
 
   final SharedDatabase db = await getSharedDatabase();
@@ -499,6 +537,63 @@ Future<MockResponse> getEmployeeInfoPageByJSON59c(MockRequest request) async {
   }).toList();
 
   // 8. Handle local pagination using your PageData utility
+  PageData<EmployeeInfo> pageData = PageData.calculate(
+    currentPage: currentPage,
+    pageSize: pageSize,
+    allItems: allItems,
+  );
+  return MockResponse.json(pageDataToJson(pageData));
+}
+
+Future<MockResponse> getEmployeeInfoPageByJSON23b(MockRequest request) async {
+  // 1. Extract and normalize pagination parameters
+  Map<String, dynamic> queryParameters = request.query;
+  int currentPage =
+      int.tryParse(queryParameters["currentPage"]?.toString() ?? '1') ?? 1;
+  int pageSize =
+      int.tryParse(queryParameters["pageSize"]?.toString() ?? '10') ?? 10;
+
+  // 2. Decode the NormalizedFieldBased JSON from request
+  String normalizedFieldBasedJSONRaw =
+      queryParameters["normalizedFieldBasedJSON"] ?? "{}";
+  Map<String, dynamic> filterMap = jsonDecode(normalizedFieldBasedJSONRaw);
+
+  final SharedDatabase db = await getSharedDatabase();
+
+  // 3. Parse the normalized filter AST into a Drift WHERE expression
+  final parser = DriftFilterParser(db);
+  final whereExpression = parser.parse(
+    filterMap,
+    EmployeeFieldMapping.fieldToColumnMap(db),
+  );
+
+  // 4. Build the joined query
+  final query = db.select(db.employee).join([
+    innerJoin(
+      db.department,
+      db.department.id.equalsExp(db.employee.departmentId),
+    ),
+    innerJoin(
+      db.employeePosition,
+      db.employeePosition.id.equalsExp(db.employee.employeePositionId),
+    ),
+    innerJoin(db.company, db.company.id.equalsExp(db.department.companyId)),
+  ]);
+
+  // 5. Apply the dynamic conditions generated by the parser
+  query.where(whereExpression);
+
+  // 6. Execute query and fetch results
+  final rows = await query.get();
+
+  // 7. Transform DB rows into EmployeeInfo domain models
+  List<EmployeeInfo> allItems = rows.map((row) {
+    final employee = row.readTable(db.employee);
+    final position = row.readTable(db.employeePosition);
+    return EmployeeInfo.fromEntity(employee, position);
+  }).toList();
+
+  // 8. Handle local pagination using PageData utility
   PageData<EmployeeInfo> pageData = PageData.calculate(
     currentPage: currentPage,
     pageSize: pageSize,

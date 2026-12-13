@@ -22,7 +22,7 @@ import '_to_json.dart';
 void productRestApiRegister() {
   MockRegistry.register(
     MockRule(
-      path: '/rest/features/field-based-json/page/product-info/77a',
+      path: '/rest/features/normalized-field-based-json/page/product-info/77a',
       method: 'GET',
       handler: (MockRequest request) async {
         try {

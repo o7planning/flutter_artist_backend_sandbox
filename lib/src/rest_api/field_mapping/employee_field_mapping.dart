@@ -1,7 +1,9 @@
 import '../../../database.dart';
 
+import 'package:drift/drift.dart';
+
 class EmployeeFieldMapping {
-  static fieldToColumnMap(SharedDatabase db) => {
+  static Map<String, GeneratedColumn> fieldToColumnMap(SharedDatabase db) => {
     'id': db.employee.id,
     'empNumber': db.employee.empNumber,
     'name': db.employee.name,

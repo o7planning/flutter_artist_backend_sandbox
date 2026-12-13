@@ -659,8 +659,8 @@ EmployeeDetail _$EmployeeDetailFromJson(Map<String, dynamic> json) =>
       EmployeePositionInfo.fromJson(
         json['employeePosition'] as Map<String, dynamic>,
       ),
-      json['email'] as String,
       __stringToDate(json['birthday']),
+      json['email'] as String,
       __stringToDate(json['hireDate']),
       json['address'] as String?,
     )..imagePath = json['imagePath'] as String?;
@@ -671,9 +671,9 @@ Map<String, dynamic> _$EmployeeDetailToJson(EmployeeDetail instance) =>
       'empNumber': instance.empNumber,
       'name': instance.name,
       'employeePosition': instance.employeePosition,
+      'birthday': __dateToString(instance.birthday),
       'imagePath': instance.imagePath,
       'email': instance.email,
-      'birthday': __dateToString(instance.birthday),
       'hireDate': __dateToString(instance.hireDate),
       'address': instance.address,
     };
@@ -685,6 +685,7 @@ EmployeeInfo _$EmployeeInfoFromJson(Map<String, dynamic> json) => EmployeeInfo(
   EmployeePositionInfo.fromJson(
     json['employeePosition'] as Map<String, dynamic>,
   ),
+  __stringToDate(json['birthday']),
 )..imagePath = json['imagePath'] as String?;
 
 Map<String, dynamic> _$EmployeeInfoToJson(EmployeeInfo instance) =>
@@ -693,6 +694,7 @@ Map<String, dynamic> _$EmployeeInfoToJson(EmployeeInfo instance) =>
       'empNumber': instance.empNumber,
       'name': instance.name,
       'employeePosition': instance.employeePosition,
+      'birthday': __dateToString(instance.birthday),
       'imagePath': instance.imagePath,
     };
 

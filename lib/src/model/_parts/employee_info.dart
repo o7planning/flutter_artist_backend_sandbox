@@ -14,6 +14,10 @@ class EmployeeInfo {
   @JsonKey(name: 'employeePosition')
   EmployeePositionInfo employeePosition;
 
+  // yyyy-MM-dd
+  @JsonKey(name: 'birthday', fromJson: __stringToDate, toJson: __dateToString)
+  late DateTime birthday;
+
   @JsonKey(name: 'imagePath')
   String? imagePath;
 
@@ -22,7 +26,13 @@ class EmployeeInfo {
     return getStaticResourceURL(imagePath);
   }
 
-  EmployeeInfo(this.id, this.empNumber, this.name, this.employeePosition);
+  EmployeeInfo(
+    this.id,
+    this.empNumber,
+    this.name,
+    this.employeePosition,
+    this.birthday,
+  );
 
   EmployeeInfo.named({
     required this.id,
@@ -30,6 +40,7 @@ class EmployeeInfo {
     required this.name,
     required this.employeePosition,
     required this.imagePath,
+    required this.birthday,
   });
 
   factory EmployeeInfo.fromEntity(
@@ -45,6 +56,7 @@ class EmployeeInfo {
       empNumber: entity.empNumber,
       name: entity.name,
       employeePosition: positionInfo,
+      birthday: entity.birthday,
       imagePath: getEmployeeBase64Image(entity.id) ?? entity.imagePath,
     );
   }

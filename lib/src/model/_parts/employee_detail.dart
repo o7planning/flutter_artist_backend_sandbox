@@ -6,10 +6,6 @@ class EmployeeDetail extends EmployeeInfo {
   late String email;
 
   // yyyy-MM-dd
-  @JsonKey(name: 'birthday', fromJson: __stringToDate, toJson: __dateToString)
-  late DateTime birthday;
-
-  // yyyy-MM-dd
   @JsonKey(name: 'hireDate', fromJson: __stringToDate, toJson: __dateToString)
   DateTime hireDate;
 
@@ -21,8 +17,8 @@ class EmployeeDetail extends EmployeeInfo {
     super.empNumber,
     super.name,
     super.employeePosition,
+    super.birthday,
     this.email,
-    this.birthday,
     this.hireDate,
     this.address,
   );
@@ -34,7 +30,7 @@ class EmployeeDetail extends EmployeeInfo {
     required super.employeePosition,
     required super.imagePath,
     required this.email,
-    required this.birthday,
+    required super.birthday,
     required this.hireDate,
     required this.address,
   }) : super.named();
